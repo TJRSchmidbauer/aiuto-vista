@@ -44,7 +44,7 @@ through two MCP4725 DACs instead of GPIO26/GPIO27:
 |---|---|
 | DAC for CH1 (DAC-A) | MCP4725 with A0 tied to **GND** (address `0x60`) |
 | DAC for CH2 (DAC-B) | MCP4725 with A0 tied to **VDD** (address `0x61`) |
-| Wiring | SDA to **GPIO22**, SCL to **GPIO23** (CN1 header) |
+| Wiring | SDA to **GPIO22**, SCL to **GPIO27** (CN1 header) |
 
 Power the boards with 3.3 V and GND; a 100 nF decoupling capacitor at the VDD
 pin of each board is recommended. The `VOUT` pin delivers 0 V to 3.3 V in 4096
