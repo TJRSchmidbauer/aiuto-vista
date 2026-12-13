@@ -1,10 +1,16 @@
-// Aiuto-Vista CYD enclosure (parametric, OpenSCAD 2021.01 or newer)
+// Aiuto-Vista CYD enclosure v0.2 (parametric, OpenSCAD 2021.01 or newer)
 // Part of the Aiuto-Vista fork of ScopeBuddy, see ../../LICENSE.md. Units: mm.
 // World axes: x = width (left -> right as seen by the user), y = depth (front -> back), z = up.
 //
+// Parts (all printed open side up, no supports):
+//   body   rounded shell, open at the front and at the back
+//   plate  front plate with the display window and the 4 PCB posts (screw the CYD to it on the table)
+//   lid    rear lid, carries the charge/boost modules
+//   pen    stylus for the resistive touch
 //   openscad -D 'part="body"' -D 'battery="18650"' -o body-18650.stl aiuto-vista-cyd.scad
-//   part    = "body" | "lid" | "assembly"
+//   part    = "body" | "plate" | "lid" | "pen" | "assembly"
 //   battery = "18650" (holder lies along x) | "lipo" (803040, 40x30x8)
+//   *_world exports the parts in their assembled position (for the viewer), without _world they lie flat for printing.
 
 part    = "assembly";
 battery = "18650";
@@ -15,127 +21,216 @@ D     = 80;      // depth of the foot
 Hv    = 60;      // total height
 top_d = 26;      // depth of the flat top
 tw    = 2.4;     // wall thickness
+r     = 8;       // outer edge radius
 Wi    = 104;     // inner width
 Wo    = Wi + 2*tw;
 
-// ---------- CYD 2.8" (measured by the user) ----------
-pcb_h   = 50;                    // PCB height (86 wide)
-hole_dx = 78.5; hole_dy = 42;    // mounting hole centres
+// ---------- CYD 2.8" (measured) ----------
+pcb_w = 85.8; pcb_h = 51.6;      // PCB (landscape: 85.8 wide, 51.6 high)
+hole_dx = 78.5; hole_dy = 42;    // mounting hole centres (outer-to-outer 81.5 / 45 minus 3 mm)
 stack_h = 4.4;                   // glass front -> PCB front face
 win_w   = 64;  win_h = 46;       // visible window incl. grey touch border
-win_dx  = 0;   win_dy = 0;       // window offset vs. PCB centre (verify on the real board)
+win_dx  = 1.5; win_dy = 0;       // window centre vs. PCB centre: glass sits ~1.5 mm away from the USB edge
+usb_left = true;                 // USB edge of the CYD on the left (BNC side). Flip the display in firmware if yours is on the right.
+usbc_v  = 4.4;                   // USB-C centre above the PCB centre (landscape, USB on the left)
 
 // ---------- parts ----------
 bnc_d  = 10.0;                   // panel BNC thread hole
-bnc_y  = [34, 58];  bnc_z = 12;  // on the left wall
-sw_y   = 66; sw_z = 14;          // slide switch on the right wall (lever points outward)
-sw_ear = 14.5; sw_pin = 1.9;     // ear hole spacing, heat-stake pin diameter
-sw_knob = 3.0; sw_travel = 3.1;
-usb_y  = 52; usb_z = 9; usb_w = 10; usb_h = 4;   // charge socket opening, right wall (placeholder)
-pen_d  = 6.0; pen_clear = 0.4;   // pen diameter, clearance
-pilot  = 2.5; clear = 3.4;       // self-tapping screw: pilot / clearance
+bnc_y  = [36, 60];  bnc_z = 16;  // left wall
+dac_hole = 12.1; dac_len = 15; dac_w = 16.6;     // MCP4725 breakout: mounting hole spacing, length, width
+sw_y   = 68; sw_z = 14;          // slide switch, right wall, lever points outward
+sw_ear = 14.5; sw_pin = 1.9; sw_knob = 3.0; sw_travel = 3.1;
+tp_w = 26; tp_h = 17;            // TP4056 module (USB-C end towards the right wall)
+mt_w = 36; mt_h = 17;            // MT3608 boost module
+mod_t = 40;                      // modules sit on the lid at this height along the lid
+pen_d = 6.0; pen_clear = 0.4; pen_len = 70;
+pilot = 2.5; clear = 3.4;        // self-tapping screw: pilot / clearance
+usb_slot_w = 13; usb_slot_h = 7.5;   // stadium-shaped plug opening (USB-C overmould)
 
 // ---------- derived ----------
 c = cos(a); s = sin(a);
 yF = Hv*tan(a);  yR = yF + top_d;
-L  = Hv/c;                           // slope length of the front face
+L  = Hv/c;
 cu = Wo/2;
-cv = L - 2.77 - 0.4 - pcb_h/2;       // PCB centre along the slope
-pen_od = pen_d + pen_clear + 2*2.2;
-pen_v0 = 12;  pen_v1 = L - 2;
-
+tp = tw;                                   // front plate thickness
+cv = L - 2.77 - 0.4 - pcb_h/2;             // PCB centre along the slope
+r2 = r - tw;  sf = 28;
 
 function unit(v) = v/norm(v);
 function lint(p,d,q,e) = p + d*(((q[0]-p[0])*e[1]-(q[1]-p[1])*e[0])/(d[0]*e[1]-d[1]*e[0]));
-function insl(A,B) = let(d=unit(B-A)) [A + [-d[1],d[0]]*tw, d];   // line offset by tw to the left (= inside)
+function ins(A,B,t) = let(d=unit(B-A)) [A + [-d[1],d[0]]*t, d];   // line offset by t to the left (= inside)
 
-// CCW outer profile in (y,z)
-P0=[0,0]; P1=[D,0]; P2=[yR,Hv]; P3=[yF,Hv];
-bt = insl(P0,P1);  tp = insl(P2,P3);  fr = insl(P3,P0);
-rear = [P1, unit(P2-P1)];
-Q0 = lint(fr[0],fr[1],bt[0],bt[1]);
-Q1 = lint(bt[0],bt[1],rear[0],rear[1]);
-Q2 = lint(tp[0],tp[1],rear[0],rear[1]);
-Q3 = lint(fr[0],fr[1],tp[0],tp[1]);
-rd = unit(Q2-Q1);                     // direction up the rear plane (y,z)
-rlen = norm(Q2-Q1);
-post_x = [tw+3, Wo-tw-3];            // lid screw posts sit against the side walls
-post_t = [8, rlen-8];
+P0=[0,0]; P1=[D,0]; P2=[yR,Hv]; P3=[yF,Hv];       // CCW outer profile (y,z)
+bt_r = ins(P0,P1,r);  tp_r = ins(P2,P3,r);
+fr_0 = ins(P3,P0,0);  rr_0 = ins(P1,P2,0);
+VA = lint(bt_r[0],bt_r[1],fr_0[0],fr_0[1]);   // sphere centres on the front / rear planes
+VE = lint(tp_r[0],tp_r[1],fr_0[0],fr_0[1]);
+VB = lint(bt_r[0],bt_r[1],rr_0[0],rr_0[1]);
+VC = lint(tp_r[0],tp_r[1],rr_0[0],rr_0[1]);
+// rear plane at the floor / ceiling of the cavity (lid frame origin)
+Q1 = lint(ins(P0,P1,tw)[0],ins(P0,P1,tw)[1],rr_0[0],rr_0[1]);
+Q2 = lint(ins(P2,P3,tw)[0],ins(P2,P3,tw)[1],rr_0[0],rr_0[1]);
+rd = unit(Q2-Q1);  rlen = norm(Q2-Q1);
+post_x = [tw+3.8, Wo-tw-3.8];  post_t = [9, rlen-9];
 
 module prof(pts,x0,w){ translate([x0,0,0]) rotate([90,0,90]) linear_extrude(w) polygon(pts); }
-// front-plane frame: u along x, v up the slope, n = outward normal (interior is n<0)
+// front-plane frame (u along x, v up the slope, n outward normal; interior is n<0)
 module F(u=0,v=0,n=0){ multmatrix([[1,0,0,u],[0,s,-c,v*s-n*c],[0,c,s,v*c+n*s],[0,0,0,1]]) children(); }
-// rear-plane frame: x, t up the rear plane, k = depth into the part (k>0 inside)
+// rear-plane frame (x, t up the rear plane, k = depth into the part)
 module R(x=0,t=0,k=0){ multmatrix([[1,0,0,x],[0,rd[0],-rd[1],Q1[0]+t*rd[0]-k*rd[1]],[0,rd[1],rd[0],Q1[1]+t*rd[1]+k*rd[0]],[0,0,0,1]]) children(); }
+module sph(p,x,rad){ translate([x,p[0],p[1]]) sphere(r=rad,$fn=sf); }
 module xcyl(y,z,d,x0,len){ translate([x0,y,z]) rotate([0,90,0]) cylinder(d=d,h=len,$fn=48); }
+module stadium_x(len,w,h){ // along local x, long axis along local y
+  hull(){ for(k=[-1,1]) translate([0,k*(w-h)/2,0]) rotate([0,90,0]) cylinder(d=h,h=len,$fn=32); } }
 
-module outer(){ prof([P0,P1,P2,P3],0,Wo); }
-module cavity(){ prof([Q0, Q1+bt[1]*3, Q2-tp[1]*3, Q3],tw,Wi); }   // rear corners pushed 3 mm past the rear plane = open rear
+// ---------- rounded shell ----------
+module between_planes(){
+  zlo=-20; zhi=Hv+20;
+  prof([[zlo*tan(a),zlo],[D+(yR-D)*zlo/Hv,zlo],[D+(yR-D)*zhi/Hv,zhi],[zhi*tan(a),zhi]],-1,Wo+2);
+}
+module outer(){
+  intersection(){
+    hull() for(x=[r,Wo-r], p=[VA,VB,VC,VE]) sph(p,x,r);
+    between_planes();
+  }
+}
+module cavity(){
+  hull() for(x=[r,Wo-r]){
+    for(p=[VA,VE]) hull(){ sph(p,x,r2); sph(p+[-8,0],x,r2); }
+    for(p=[VB,VC]) hull(){ sph(p,x,r2); sph(p+[ 8,0],x,r2); }
+  }
+}
+module inner_hull(rad){ hull() for(x=[r,Wo-r], p=[VA,VB,VC,VE]) sph(p,x,rad); }
 
-// ---------- pen holder (right side, front flush with the display face) ----------
-module pen_outline(){ translate([Wo-1,0]) offset(r=2.6) offset(delta=-2.6) square([pen_od+1,pen_od]); }   // 2D: x=u, y=depth into the part
+// ---------- pen holder (right side, flush with the display face) ----------
+pen_od = pen_d + pen_clear + 2*1.5;
+pen_v0 = 26;  pen_v1 = L - 2;
+module pen_outline(){ translate([Wo-1,0]) offset(r=2.4) offset(delta=-2.4) square([pen_od+1,pen_od]); }
 module pen_solid(){
   F(0,pen_v0,0) rotate([-90,0,0]) linear_extrude(pen_v1-pen_v0) pen_outline();
-  difference(){   // eyelet tab for the securing band, hole along n
-    F(Wo+pen_od-4, pen_v1-11, -5) cube([8,9,5]);
-    F(Wo+pen_od+1, pen_v1-6.5, 0) translate([0,0,-8]) cylinder(d=4,h=10,$fn=32);
-  }
+  difference(){ F(Wo+pen_od-3.5, pen_v1-10, -4.5) cube([7,8,4.5]); F(Wo+pen_od+0.5, pen_v1-6, 0) translate([0,0,-8]) cylinder(d=3.6,h=10,$fn=32); }
 }
 module pen_bore(){ F(Wo-1+(pen_od+1)/2+0.5, pen_v0+2, -pen_od/2) rotate([-90,0,0]) cylinder(d=pen_d+pen_clear,h=pen_v1-pen_v0,$fn=48); }
 
 // ---------- battery ribs ----------
 module battery_ribs(){
-  if(battery=="18650"){   // holder ~ 80 x 21 x 19
-    bx0 = Wo-tw-82; by0 = 27; bd = 22.5;
+  if(battery=="18650"){   // holder ~ 80 x 21 x 19, along x, at the right
+    bx0 = Wo-tw-82; by0 = 38; bd = 22.5;
     translate([bx0-1.6,by0,tw-0.01]) cube([1.6,bd,5]);
     translate([bx0+82,by0,tw-0.01]) cube([1.6,bd,5]);
     translate([bx0+10,by0-1.6,tw-0.01]) cube([62,1.6,3]);
     translate([bx0+10,by0+bd,tw-0.01]) cube([62,1.6,3]);
   } else {                // LiPo 803040: 40 x 30 x 8
-    lx=30; ly=30;
+    lx=40; ly=36;
     for(p=[[lx-1.6,ly-1.6],[lx+41.5,ly-1.6],[lx-1.6,ly+31.5],[lx+41.5,ly+31.5]]) translate([p[0],p[1],tw-0.01]) cube([2.1,2.1,6]);
   }
 }
 
+// ---------- MCP4725 mounting (on the floor, under each BNC socket) ----------
+module dac_posts(){ for(y=bnc_y) for(k=[-1,1]) translate([8.5,y+k*dac_hole/2,tw-0.01]) difference(){
+    cylinder(d=5.6,h=3.6,$fn=24); translate([0,0,0.4]) cylinder(d=2.2,h=4,$fn=20); } }
+module dac_ghost(){ for(y=bnc_y) translate([8.5-2.5,y-dac_w/2,tw+3.6]) color("red") cube([dac_len,dac_w,1.6]); }
+
 // ---------- body ----------
-module body(){
+module body_w(){
   difference(){
     union(){
       difference(){ outer(); cavity(); }
-      // PCB posts, hanging from the inside of the front plate
-      for(sx=[-1,1], sy=[-1,1])
-        F(cu+sx*hole_dx/2, 0+cv+sy*hole_dy/2, -tw)
-          difference(){
-            translate([0,0,-stack_h]) cylinder(d=6,h=stack_h+0.3,$fn=32);
-            translate([0,0,-stack_h-0.01]) cylinder(d=pilot,h=stack_h+1,$fn=24);
-          }
-      // lid posts
-      for(x=post_x, t=post_t) R(x,t,tw) cylinder(d=7,h=10,$fn=32);
-      // heat-stake pins for the slide switch
+      // lid posts, merged into the side walls
+      for(x=post_x, t=post_t) R(x,t,tw) cylinder(d=8.5,h=10,$fn=32);
+      // plate screws: pillars are on the plate, the body only gets holes
       for(k=[-1,1]) translate([Wo-tw+0.2,sw_y,sw_z+k*sw_ear/2]) rotate([0,-90,0]) cylinder(d=sw_pin,h=2.6,$fn=24);
       battery_ribs();
+      dac_posts();
       pen_solid();
     }
-    // lid posts get their pilot holes after the union (so the pen/ribs cannot fill them)
-    for(x=post_x, t=post_t) R(x,t,tw+2) cylinder(d=pilot,h=9,$fn=24);
-    F(cu+win_dx, cv+win_dy, 0) translate([-win_w/2,-win_h/2,-tw-1]) cube([win_w,win_h,tw+2]);   // display window
-    for(y=bnc_y) xcyl(y,bnc_z,bnc_d,-1,tw+2);                                                      // BNC holes
-    translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);  // switch slot
-    translate([Wo-tw-1, usb_y-usb_w/2, usb_z-usb_h/2]) cube([tw+2,usb_w,usb_h]);                   // charge socket
-    for(x=[12,Wo-12], y=[12,D-12]) translate([x,y,-0.01]) cylinder(d=10.2,h=1.2,$fn=32);            // silicone feet
+    for(x=post_x, t=post_t) R(x,t,tw+2) cylinder(d=pilot,h=9,$fn=24);          // lid pilot holes
+    for(y=bnc_y) xcyl(y,bnc_z,bnc_d,-1,tw+2);                                   // BNC holes
+    translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);   // switch slot
+    // CYD USB-C plug opening (USB edge on the left)
+    F(usb_left?-1:Wo-tw-1, cv+usbc_v, -tp-stack_h-1.6-1.6) stadium_x(tw+2, usb_slot_w, usb_slot_h);
+    // charge socket opening (right wall), centre of the TP4056 USB-C
+    R(Wo-tw-1, mod_t, tw+1.2+1.6+0.5) stadium_x(tw+2, usb_slot_w, usb_slot_h);
+    for(x=[14,Wo-14], y=[14,D-14]) translate([x,y,-0.01]) cylinder(d=10.2,h=1.2,$fn=32);   // silicone feet
+    for(x=plate_sx) { translate([x,9,-1]) cylinder(d=clear,h=tw+2,$fn=24);              // plate screws from below
+                      translate([x,37.6,Hv-tw-1]) cylinder(d=clear,h=tw+2.2,$fn=24); } // plate screws from above
     pen_bore();
+  }
+}
+plate_sx = [5.8, Wo-5.8];    // x of the plate screws (in the free margin beside the PCB)
+
+module body(){ body_w(); }
+
+// ---------- front plate ----------
+module plate_w(){
+  difference(){
+    union(){
+      intersection(){
+        inner_hull(r2-0.15);
+        F(-1,-20,-tp) cube([Wo+2,L+40,tp]);
+      }
+      // PCB posts
+      for(sx=[-1,1], sy=[-1,1]) F(cu+sx*hole_dx/2, cv+sy*hole_dy/2, -tp)
+        translate([0,0,-stack_h]) cylinder(d=6,h=stack_h+0.3,$fn=32);
+      // pillars for the 4 screws (world aligned: bottom screws from below, top screws from above)
+      for(x=plate_sx){
+        translate([x-3.2,5.8,tw+0.1]) cube([6.4,6.4,6.5]);          // column down to the floor
+        translate([x-3.2,33.6,Hv-tw-8.1]) cube([6.4,8,8]);          // column up to the top wall
+      }
+    }
+    for(sx=[-1,1], sy=[-1,1]) F(cu+sx*hole_dx/2, cv+sy*hole_dy/2, -tp-stack_h-0.01) cylinder(d=pilot,h=stack_h+0.8,$fn=24);
+    F(cu+win_dx*(usb_left?1:-1), cv+win_dy, 0) translate([-win_w/2,-win_h/2,-tp-1]) cube([win_w,win_h,tp+2]);
+    for(x=plate_sx){ translate([x,9,tw]) cylinder(d=pilot,h=6,$fn=20); translate([x,37.6,Hv-tw-7]) cylinder(d=pilot,h=7.1,$fn=20); }
   }
 }
 
 // ---------- lid ----------
-module lid(){
-  w = Wi-0.4; len = rlen-0.4;
+module module_pocket(x0,t0,w,h){ // 4 short bars around a flat module, on the lid inner face
+  bar=1.2; hh=3; ln=0.55;
+  // L-shaped corner brackets, the two legs overlap in the corner so the union stays manifold
+  for(cx=[0,1], cy=[0,1]){
+    xs = cx ? x0+w-w*ln : x0-bar;   ys = cy ? t0+h : t0-bar;
+    translate([xs,ys,tw-0.01]) cube([w*ln+bar,bar,hh]);
+    xv = cx ? x0+w : x0-bar;        yv = cy ? t0+h-h*ln : t0-bar;
+    translate([xv,yv,tw-0.01]) cube([bar,h*ln+bar,hh]);
+  }
+}
+module lid_w(){
   difference(){
-    cube([w,len,tw]);
-    for(x=[post_x[0]-tw-0.2, post_x[1]-tw-0.2], t=[post_t[0]-0.2, post_t[1]-0.2]) translate([x,t,-1]) cylinder(d=clear,h=tw+2,$fn=24);
+    union(){
+      intersection(){ inner_hull(r2-0.15); R(-1,-20,0) cube([Wo+2,rlen+40,tw]); }
+      R(0,0,0){ module_pocket(Wo-tw-0.4-1.2-tp_w, mod_t-tp_h/2, tp_w, tp_h);
+                module_pocket(38, mod_t-mt_h/2, mt_w, mt_h); }
+    }
+    for(x=post_x, t=post_t) R(x,t,-1) cylinder(d=clear,h=tw+2,$fn=24);
   }
 }
 
-if(part=="body") body();
-else if(part=="lid") lid();
-else { body(); color("orange") R(tw+0.2,0.2,0) lid(); }
+// ---------- stylus ----------
+module pen_part(){
+  difference(){
+    union(){
+      hull(){ translate([0,0,0.8]) sphere(r=0.8,$fn=24); translate([0,0,14]) cylinder(r=pen_d/2,h=0.01,$fn=48); }
+      translate([0,0,14]) cylinder(r=pen_d/2,h=pen_len-14-3,$fn=48);
+      hull(){ translate([0,0,pen_len-3]) cylinder(r=pen_d/2,h=0.01,$fn=48); translate([0,0,pen_len-1.8]) sphere(r=1.8,$fn=24); }
+    }
+    translate([0,0,pen_len-12]) difference(){ cylinder(r=pen_d/2+1,h=3,$fn=48); translate([0,0,-1]) cylinder(r=pen_d/2-1.1,h=5,$fn=48); }  // groove for the band
+  }
+}
+
+// ---------- outputs ----------
+// flat, print-ready orientations: body in world coordinates (front face down is done in the slicer),
+// plate and lid with the visible face on the bed.
+module plate_print(){ rotate([180,0,0]) translate([0,0,0]) F_inv() plate_w(); }
+module F_inv(){ multmatrix([[1,0,0,0],[0,s,c,0],[0,-c,s,0],[0,0,0,1]]) children(); }   // world -> front frame (v,n up)
+module lid_print(){ R_inv() lid_w(); }
+module R_inv(){ // world -> rear frame
+  multmatrix([[1,0,0,0],[0,rd[0],rd[1],0],[0,-rd[1],rd[0],0],[0,0,0,1]]) translate([0,-Q1[0],-Q1[1]]) children(); }
+
+if(part=="body" || part=="body_world") body();
+else if(part=="plate_world") plate_w();
+else if(part=="lid_world") lid_w();
+else if(part=="plate") plate_print();
+else if(part=="lid") lid_print();
+else if(part=="pen") pen_part();
+else { body(); color("orange") plate_w(); color("gold") lid_w(); }
