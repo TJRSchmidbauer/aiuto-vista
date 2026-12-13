@@ -24,7 +24,7 @@ Wiring for the DAC build (`aiuto-vista-v*-mcp4725.bin`):
 
 - DAC-A (MCP4725, A0 to GND, address `0x60`) for CH1
 - DAC-B (MCP4725, A0 to VDD, address `0x61`) for CH2
-- `SDA` to GPIO22, `SCL` to GPIO23 (CN1 header)
+- `SDA` to GPIO22, `SCL` to GPIO27 (CN1 header)
 - 3.3 V and GND; 100 nF decoupling capacitor at each VDD pin
 
 Expected result: VOUT-A and VOUT-B sweep 0 V … 3.3 V (4096 steps). The

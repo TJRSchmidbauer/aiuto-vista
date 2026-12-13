@@ -19,11 +19,16 @@ menu "BSP CYD Signal Output"
             default 22
             help
                 Standard CYD I2C header pin (GPIO22). Do not use GPIO21
-                (LCD backlight) or GPIO26/27 (waveform outputs).
+                (LCD backlight) or GPIO26 (waveform output).
 
         config CYD_DAC_I2C_SCL
             int "I2C SCL pin"
-            default 23
+            default 27
+            help
+                GPIO27 is on the CN1 header (together with 3V3 and GND). The
+                old default GPIO23 is the SD-card MOSI line and is not on CN1.
+                Only valid for the DAC variant, where the digital outputs on
+                GPIO26/27 are unused.
 
         config CYD_DAC_I2C_FREQ_HZ
             int "I2C clock speed in Hz"
