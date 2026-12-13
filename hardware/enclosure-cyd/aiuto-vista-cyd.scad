@@ -3,17 +3,16 @@
 // World axes: x = width (left -> right as seen by the user), y = depth (front -> back), z = up.
 //
 // Parts (all printed open side up, no supports):
-//   body   rounded shell, open at the front and at the back
+//   body   rounded shell, open at the front and at the back, two clips on top hold the stylus
 //   plate  front plate with the display window and the 4 PCB posts (screw the CYD to it on the table)
-//   lid    rear lid, carries the charge/boost modules
+//   lid    rear lid, carries the MT3608 boost module
+//   hatch  battery hatch in the floor, carries the 18650 holder (take the cell out for charging)
 //   pen    stylus for the resistive touch
-//   openscad -D 'part="body"' -D 'battery="18650"' -o body-18650.stl aiuto-vista-cyd.scad
-//   part    = "body" | "plate" | "lid" | "pen" | "assembly"
-//   battery = "18650" (holder lies along x) | "lipo" (803040, 40x30x8)
+//   openscad -D 'part="body"' -o body.stl aiuto-vista-cyd.scad
+//   part = "body" | "plate" | "lid" | "hatch" | "pen" | "assembly"   (*_world: assembled position, for the viewer)
 //   *_world exports the parts in their assembled position (for the viewer), without _world they lie flat for printing.
 
 part    = "assembly";
-battery = "18650";
 
 // ---------- main dimensions ----------
 a     = 30;      // display tilt from vertical (deg)
@@ -41,10 +40,14 @@ bnc_y  = [36, 60];  bnc_z = 16;  // left wall
 dac_hole = 12.1; dac_len = 15; dac_w = 16.6;     // MCP4725 breakout: mounting hole spacing, length, width
 sw_y   = 68; sw_z = 14;          // slide switch, right wall, lever points outward
 sw_ear = 14.5; sw_pin = 1.9; sw_knob = 3.0; sw_travel = 3.1;
-tp_w = 26; tp_h = 17;            // TP4056 module (USB-C end towards the right wall)
 mt_w = 36; mt_h = 17;            // MT3608 boost module
-mod_t = 40;                      // modules sit on the lid at this height along the lid
+mod_t = 40;                      // the MT3608 sits on the lid at this height along the lid
 pen_d = 6.0; pen_clear = 0.4; pen_len = 70;
+pen_yc = 47.6;                   // stylus lies along x on top, at this depth
+// battery hatch (18650 holder 80 x 21 x 19, lies along x)
+hat_x0 = 16; hat_x1 = 104; hat_y0 = 30; hat_y1 = 67;   // rebate in the floor (outline of the hatch)
+opn_x0 = 20; opn_x1 = 100; opn_y0 = 39; opn_y1 = 58;   // opening, closed by the plug of the hatch
+hat_sy = [34.2, 62.8];  hat_sx = 60;                    // screw positions of the hatch
 pilot = 2.5; clear = 3.4;        // self-tapping screw: pilot / clearance
 usb_slot_w = 13; usb_slot_h = 7.5;   // stadium-shaped plug opening (USB-C overmould)
 
@@ -103,30 +106,14 @@ module cavity(){
 }
 module inner_hull(rad){ hull() for(x=[r,Wo-r], p=[VA,VB,VC,VE]) sph(p,x,rad); }
 
-// ---------- pen holder (right side, flush with the display face) ----------
-pen_od = pen_d + pen_clear + 2*1.5;
-pen_v0 = 26;  pen_v1 = L - 2;
-module pen_outline(){ translate([Wo-1,0]) offset(r=2.4) offset(delta=-2.4) square([pen_od+1,pen_od]); }
-module pen_place(){ if(usb_left) children(); else translate([Wo,0,0]) mirror([1,0,0]) children(); }
-module pen_solid(){ pen_place() pen_solid_r(); }
-module pen_bore(){ pen_place() pen_bore_r(); }
-module pen_solid_r(){
-  F(0,pen_v0,0) rotate([-90,0,0]) linear_extrude(pen_v1-pen_v0) pen_outline();
-  difference(){ F(Wo+pen_od-3.5, pen_v1-10, -4.5) cube([7,8,4.5]); F(Wo+pen_od+0.5, pen_v1-6, 0) translate([0,0,-8]) cylinder(d=3.6,h=10,$fn=32); }
-}
-module pen_bore_r(){ F(Wo-1+(pen_od+1)/2+0.5, pen_v0+2, -pen_od/2) rotate([-90,0,0]) cylinder(d=pen_d+pen_clear,h=pen_v1-pen_v0,$fn=48); }
-
-// ---------- battery ribs ----------
-module battery_ribs(){
-  if(battery=="18650"){   // holder ~ 80 x 21 x 19, along x, at the right
-    bx0 = Wo-tw-82; by0 = 38; bd = 22.5;
-    translate([bx0-1.6,by0,tw-0.01]) cube([1.6,bd,5]);
-    translate([bx0+82,by0,tw-0.01]) cube([1.6,bd,5]);
-    translate([bx0+10,by0-1.6,tw-0.01]) cube([62,1.6,3]);
-    translate([bx0+10,by0+bd,tw-0.01]) cube([62,1.6,3]);
-  } else {                // LiPo 803040: 40 x 30 x 8
-    lx=40; ly=36;
-    for(p=[[lx-1.6,ly-1.6],[lx+41.5,ly-1.6],[lx-1.6,ly+31.5],[lx+41.5,ly+31.5]]) translate([p[0],p[1],tw-0.01]) cube([2.1,2.1,6]);
+// ---------- stylus clips on top ----------
+module pen_clip(xc){
+  zc = Hv + pen_d/2 + pen_clear/2;
+  translate([xc-5,0,0]) rotate([90,0,90]) linear_extrude(10) difference(){
+    union(){ translate([pen_yc,zc]) circle(d=pen_d+pen_clear+3.2,$fn=48);
+             translate([pen_yc-4.8,Hv-0.6]) square([9.6,zc-Hv+0.6]); }
+    translate([pen_yc,zc]) circle(d=pen_d+pen_clear,$fn=48);
+    translate([pen_yc-2.6,zc]) square([5.2,10]);          // snap opening, narrower than the pen
   }
 }
 
@@ -144,21 +131,22 @@ module body_w(){
       for(x=post_x, t=post_t) R(x,t,tw) cylinder(d=8.5,h=10,$fn=32);
       // plate screws: pillars are on the plate, the body only gets holes
       for(k=[-1,1]) translate([Wo-tw+0.2,sw_y,sw_z+k*sw_ear/2]) rotate([0,-90,0]) cylinder(d=sw_pin,h=2.6,$fn=24);
-      battery_ribs();
+      for(k=[-1,1]) pen_clip(cu+k*26);
+      for(y=hat_sy) translate([hat_sx,y,tw-0.01]) cylinder(d=6.4,h=5.5,$fn=28);   // hatch screw posts
       dac_posts();
-      pen_solid();
     }
     for(x=post_x, t=post_t) R(x,t,tw+2) cylinder(d=pilot,h=9,$fn=24);          // lid pilot holes
     for(y=bnc_y) xcyl(y,bnc_z,bnc_d,-1,tw+2);                                   // BNC holes
     translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);   // switch slot
     // CYD USB-C plug opening (USB edge on the left)
     F(usb_left?-1:Wo-tw-1, cv+(usb_left?usbc_v:-usbc_v), -tp-stack_h-1.6-1.6) stadium_x(tw+2, usb_slot_w, usb_slot_h);
-    // charge socket opening (right wall), centre of the TP4056 USB-C
-    R(Wo-tw-1, mod_t, tw+1.2+1.6+0.5) stadium_x(tw+2, usb_slot_w, usb_slot_h);
-    for(x=[14,Wo-14], y=[14,D-14]) translate([x,y,-0.01]) cylinder(d=10.2,h=1.2,$fn=32);   // silicone feet
+    // battery hatch: opening + rebate from below, pilot holes for the hatch screws
+    translate([opn_x0,opn_y0,-1]) cube([opn_x1-opn_x0,opn_y1-opn_y0,tw+2]);
+    translate([hat_x0,hat_y0,-1]) cube([hat_x1-hat_x0,hat_y1-hat_y0,1+1.2]);
+    for(y=hat_sy) translate([hat_sx,y,1.1]) cylinder(d=pilot,h=7,$fn=20);
+    for(x=[14,Wo-14], y=[12,72]) translate([x,y,-0.01]) cylinder(d=9.2,h=1.2,$fn=32);   // silicone feet
     for(x=plate_sx) { translate([x,9,-1]) cylinder(d=clear,h=tw+2,$fn=24);              // plate screws from below
                       translate([x,37.6,Hv-tw-1]) cylinder(d=clear,h=tw+2.2,$fn=24); } // plate screws from above
-    pen_bore();
   }
 }
 plate_sx = [5.8, Wo-5.8];    // x of the plate screws (in the free margin beside the PCB)
@@ -166,7 +154,7 @@ plate_sx = [5.8, Wo-5.8];    // x of the plate screws (in the free margin beside
 module body(){ body_w(); }
 
 // ---------- front plate ----------
-module plate_w(){
+module plate_raw(){
   difference(){
     union(){
       intersection(){
@@ -203,10 +191,21 @@ module lid_w(){
   difference(){
     union(){
       intersection(){ inner_hull(r2-0.15); R(-1,-20,0) cube([Wo+2,rlen+40,tw]); }
-      R(0,0,0){ module_pocket(Wo-tw-0.4-1.2-tp_w, mod_t-tp_h/2, tp_w, tp_h);
-                module_pocket(38, mod_t-mt_h/2, mt_w, mt_h); }
+      R(0,0,0) module_pocket(cu-mt_w/2, mod_t-mt_h/2, mt_w, mt_h);
     }
     for(x=post_x, t=post_t) R(x,t,-1) cylinder(d=clear,h=tw+2,$fn=24);
+  }
+}
+
+// ---------- battery hatch (floor) ----------
+module hatch(){
+  difference(){
+    union(){
+      translate([hat_x0+0.2,hat_y0+0.2,0]) cube([hat_x1-hat_x0-0.4,hat_y1-hat_y0-0.4,1.2]);
+      translate([opn_x0+0.2,opn_y0+0.2,1.1]) cube([opn_x1-opn_x0-0.4,opn_y1-opn_y0-0.4,tw-1.1]);
+    }
+    for(y=hat_sy) translate([hat_sx,y,-1]) cylinder(d=clear,h=3,$fn=24);
+    for(x=[40,80], y=[opn_y0+2.2,opn_y1-2.2]) translate([x-1.6,y-0.8,-1]) cube([3.2,1.6,tw+2]);   // zip tie slots for the holder
   }
 }
 
@@ -218,10 +217,10 @@ module pen_part(){
       translate([0,0,14]) cylinder(r=pen_d/2,h=pen_len-14-3,$fn=48);
       hull(){ translate([0,0,pen_len-3]) cylinder(r=pen_d/2,h=0.01,$fn=48); translate([0,0,pen_len-1.8]) sphere(r=1.8,$fn=24); }
     }
-    translate([0,0,pen_len-12]) difference(){ cylinder(r=pen_d/2+1,h=3,$fn=48); translate([0,0,-1]) cylinder(r=pen_d/2-1.1,h=5,$fn=48); }  // groove for the band
   }
 }
 
+module plate_w(){ difference(){ plate_raw(); body(); } }   // pillars never intrude into the shell
 // ---------- outputs ----------
 // flat, print-ready orientations: body in world coordinates (front face down is done in the slicer),
 // plate and lid with the visible face on the bed.
@@ -236,5 +235,6 @@ else if(part=="plate_world") plate_w();
 else if(part=="lid_world") lid_w();
 else if(part=="plate") plate_print();
 else if(part=="lid") lid_print();
+else if(part=="hatch") hatch();
 else if(part=="pen") pen_part();
-else { body(); color("orange") plate_w(); color("gold") lid_w(); }
+else if(part=="assembly") { body(); color("orange") plate_w(); color("gold") lid_w(); color("white") hatch(); }
