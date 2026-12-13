@@ -31,8 +31,9 @@ hole_dx = 78.5; hole_dy = 42;    // mounting hole centres (outer-to-outer 81.5 /
 stack_h = 4.4;                   // glass front -> PCB front face
 win_w   = 64;  win_h = 46;       // visible window incl. grey touch border
 win_dx  = 1.5; win_dy = 0;       // window centre vs. PCB centre: glass sits ~1.5 mm away from the USB edge
-usb_left = true;                 // USB edge of the CYD on the left (BNC side). Flip the display in firmware if yours is on the right.
-usbc_v  = 4.4;                   // USB-C centre above the PCB centre (landscape, USB on the left)
+usb_left = false;                // USB edge of the CYD: false = right (technical side: USB, charging, switch), true = left
+usbc_v  = 4.4;                   // USB-C centre is this far from the PCB centre along the USB edge (up if USB is on the left, down if on the right)
+// the pen holder sits on the side opposite to the USB edge, the BNC sockets are always on the left
 
 // ---------- parts ----------
 bnc_d  = 10.0;                   // panel BNC thread hole
@@ -106,11 +107,14 @@ module inner_hull(rad){ hull() for(x=[r,Wo-r], p=[VA,VB,VC,VE]) sph(p,x,rad); }
 pen_od = pen_d + pen_clear + 2*1.5;
 pen_v0 = 26;  pen_v1 = L - 2;
 module pen_outline(){ translate([Wo-1,0]) offset(r=2.4) offset(delta=-2.4) square([pen_od+1,pen_od]); }
-module pen_solid(){
+module pen_place(){ if(usb_left) children(); else translate([Wo,0,0]) mirror([1,0,0]) children(); }
+module pen_solid(){ pen_place() pen_solid_r(); }
+module pen_bore(){ pen_place() pen_bore_r(); }
+module pen_solid_r(){
   F(0,pen_v0,0) rotate([-90,0,0]) linear_extrude(pen_v1-pen_v0) pen_outline();
   difference(){ F(Wo+pen_od-3.5, pen_v1-10, -4.5) cube([7,8,4.5]); F(Wo+pen_od+0.5, pen_v1-6, 0) translate([0,0,-8]) cylinder(d=3.6,h=10,$fn=32); }
 }
-module pen_bore(){ F(Wo-1+(pen_od+1)/2+0.5, pen_v0+2, -pen_od/2) rotate([-90,0,0]) cylinder(d=pen_d+pen_clear,h=pen_v1-pen_v0,$fn=48); }
+module pen_bore_r(){ F(Wo-1+(pen_od+1)/2+0.5, pen_v0+2, -pen_od/2) rotate([-90,0,0]) cylinder(d=pen_d+pen_clear,h=pen_v1-pen_v0,$fn=48); }
 
 // ---------- battery ribs ----------
 module battery_ribs(){
@@ -148,7 +152,7 @@ module body_w(){
     for(y=bnc_y) xcyl(y,bnc_z,bnc_d,-1,tw+2);                                   // BNC holes
     translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);   // switch slot
     // CYD USB-C plug opening (USB edge on the left)
-    F(usb_left?-1:Wo-tw-1, cv+usbc_v, -tp-stack_h-1.6-1.6) stadium_x(tw+2, usb_slot_w, usb_slot_h);
+    F(usb_left?-1:Wo-tw-1, cv+(usb_left?usbc_v:-usbc_v), -tp-stack_h-1.6-1.6) stadium_x(tw+2, usb_slot_w, usb_slot_h);
     // charge socket opening (right wall), centre of the TP4056 USB-C
     R(Wo-tw-1, mod_t, tw+1.2+1.6+0.5) stadium_x(tw+2, usb_slot_w, usb_slot_h);
     for(x=[14,Wo-14], y=[14,D-14]) translate([x,y,-0.01]) cylinder(d=10.2,h=1.2,$fn=32);   // silicone feet
