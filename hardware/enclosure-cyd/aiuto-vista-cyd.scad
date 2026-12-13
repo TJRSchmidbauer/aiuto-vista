@@ -1,4 +1,4 @@
-// Aiuto-Vista CYD enclosure v0.2 (parametric, OpenSCAD 2021.01 or newer)
+// Aiuto-Vista CYD enclosure v0.4 (parametric, OpenSCAD 2021.01 or newer)
 // Part of the Aiuto-Vista fork of ScopeBuddy, see ../../LICENSE.md. Units: mm.
 // World axes: x = width (left -> right as seen by the user), y = depth (front -> back), z = up.
 //
@@ -6,17 +6,17 @@
 //   body   rounded shell, open at the front and at the back, two clips on top hold the stylus
 //   plate  front plate with the display window and the 4 PCB posts (screw the CYD to it on the table)
 //   lid    rear lid, carries the MT3608 boost module
-//   hatch  battery hatch in the floor, carries the 18650 holder (take the cell out for charging)
+//   door   battery door in the floor (3x AA holder sits behind it): hook tongues on one side, snap latch on the other
 //   pen    stylus for the resistive touch
 //   openscad -D 'part="body"' -o body.stl aiuto-vista-cyd.scad
-//   part = "body" | "plate" | "lid" | "hatch" | "pen" | "assembly"   (*_world: assembled position, for the viewer)
+//   part = "body" | "plate" | "lid" | "door" | "pen" | "assembly"   (*_world: assembled position, for the viewer)
 //   *_world exports the parts in their assembled position (for the viewer), without _world they lie flat for printing.
 
 part    = "assembly";
 
 // ---------- main dimensions ----------
 a     = 30;      // display tilt from vertical (deg)
-D     = 80;      // depth of the foot
+D     = 98;      // depth of the foot (3x AA holder needs about 98)
 Hv    = 60;      // total height
 top_d = 26;      // depth of the flat top
 tw    = 2.4;     // wall thickness
@@ -44,10 +44,15 @@ mt_w = 36; mt_h = 17;            // MT3608 boost module
 mod_t = 40;                      // the MT3608 sits on the lid at this height along the lid
 pen_d = 6.0; pen_clear = 0.4; pen_len = 70;
 pen_yc = 47.6;                   // stylus lies along x on top, at this depth
-// battery hatch (18650 holder 80 x 21 x 19, lies along x)
-hat_x0 = 16; hat_x1 = 104; hat_y0 = 30; hat_y1 = 67;   // rebate in the floor (outline of the hatch)
-opn_x0 = 20; opn_x1 = 100; opn_y0 = 39; opn_y1 = 58;   // opening, closed by the plug of the hatch
-hat_sy = [34.2, 62.8];  hat_sx = 60;                    // screw positions of the hatch
+// battery compartment: 3x AA holder (open type, cells lie along x, open side faces the floor door)
+aa_l = 60.5; aa_w = 48.5; aa_h = 16;                  // holder outline (measure yours and adjust)
+aa_x0 = 30;  aa_y0 = 34;                              // holder corner (x, y); the front edge is limited by the CYD parts
+ring_z = 3.6;                                         // top of the support ring in the floor (holder sits here)
+dr_x0 = 30.5; dr_x1 = 90.0; dr_y0 = aa_y0-1.25; dr_y1 = aa_y0+aa_w+1.25;   // rebate of the door in the floor
+op_x0 = aa_x0+3.5; op_x1 = aa_x0+aa_l-3.5; op_y0 = aa_y0+1.8; op_y1 = aa_y0+aa_w-1.8;   // opening for the cells
+dr_t = 1.6;                                           // door thickness = rebate depth
+dr_yc = (dr_y0+dr_y1)/2;
+lip_t = 0.9;                                          // outer skin that the tongue and the hook sit behind
 pilot = 2.5; clear = 3.4;        // self-tapping screw: pilot / clearance
 usb_slot_w = 13; usb_slot_h = 7.5;   // stadium-shaped plug opening (USB-C overmould)
 
@@ -132,7 +137,7 @@ module body_w(){
       // plate screws: pillars are on the plate, the body only gets holes
       for(k=[-1,1]) translate([Wo-tw+0.2,sw_y,sw_z+k*sw_ear/2]) rotate([0,-90,0]) cylinder(d=sw_pin,h=2.6,$fn=24);
       for(k=[-1,1]) pen_clip(cu+k*26);
-      for(y=hat_sy) translate([hat_sx,y,tw-0.01]) cylinder(d=6.4,h=5.5,$fn=28);   // hatch screw posts
+      door_pad();
       dac_posts();
     }
     for(x=post_x, t=post_t) R(x,t,tw+2) cylinder(d=pilot,h=9,$fn=24);          // lid pilot holes
@@ -140,11 +145,8 @@ module body_w(){
     translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);   // switch slot
     // CYD USB-C plug opening (USB edge on the left)
     F(usb_left?-1:Wo-tw-1, cv+(usb_left?usbc_v:-usbc_v), -tp-stack_h-1.6-1.6) stadium_x(tw+2, usb_slot_w, usb_slot_h);
-    // battery hatch: opening + rebate from below, pilot holes for the hatch screws
-    translate([opn_x0,opn_y0,-1]) cube([opn_x1-opn_x0,opn_y1-opn_y0,tw+2]);
-    translate([hat_x0,hat_y0,-1]) cube([hat_x1-hat_x0,hat_y1-hat_y0,1+1.2]);
-    for(y=hat_sy) translate([hat_sx,y,1.1]) cylinder(d=pilot,h=7,$fn=20);
-    for(x=[14,Wo-14], y=[12,72]) translate([x,y,-0.01]) cylinder(d=9.2,h=1.2,$fn=32);   // silicone feet
+    door_cuts();
+    for(x=[9,Wo-9], y=[12,D-10]) translate([x,y,-0.01]) cylinder(d=9.2,h=1.2,$fn=32);   // silicone feet
     for(x=plate_sx) { translate([x,9,-1]) cylinder(d=clear,h=tw+2,$fn=24);              // plate screws from below
                       translate([x,37.6,Hv-tw-1]) cylinder(d=clear,h=tw+2.2,$fn=24); } // plate screws from above
   }
@@ -197,15 +199,42 @@ module lid_w(){
   }
 }
 
-// ---------- battery hatch (floor) ----------
-module hatch(){
+// ---------- battery door (floor) ----------
+module rrect(x0,y0,x1,y1,rr,h){ linear_extrude(h) offset(r=rr) offset(delta=-rr) translate([x0,y0]) square([x1-x0,y1-y0]); }
+tg_y = [dr_yc-15, dr_yc+15]; tg_w = 14;               // two hook tongues on the -x side
+lb_y0 = dr_yc-11; lb_y1 = dr_yc+11;                   // latch beam (flexes along x), free end at lb_y0
+hk_w = 6;
+// support pad (ring) under the holder, merged into the floor, with the guide corners for the holder
+module door_pad(){
+  translate([dr_x0-4.8,dr_y0-2.6,tw-0.01]) cube([dr_x1-dr_x0+4.8+4.2,dr_y1-dr_y0+5.2,ring_z-tw+0.01]);
+  // holder guide corners (L shaped, 1.2 thick, 7 long, 7 high)
+  for(cx=[aa_x0-0.4, aa_x0+aa_l+0.4], cy=[aa_y0-0.4, aa_y0+aa_w+0.4]){
+    sx = cx<aa_x0+aa_l/2 ? -1 : 1;  sy = cy<aa_y0+aa_w/2 ? -1 : 1;
+    translate([cx,cy,ring_z-0.01]) { translate([sx>0?0:-7, sy>0?0:-1.2,0]) cube([7, 1.2, 7]);
+                                     translate([sx>0?0:-1.2, sy>0?0:-7,0]) cube([1.2, 7, 7]); }
+  }
+}
+module door_cuts(){
+  translate([0,0,-1]) rrect(op_x0,op_y0,op_x1,op_y1,3,ring_z+2);          // opening for the cells
+  translate([0,0,-1]) rrect(dr_x0,dr_y0,dr_x1,dr_y1,3,1+dr_t);            // rebate for the door
+  for(y=tg_y) translate([dr_x0-3.9,y-tg_w/2-0.3,lip_t]) cube([3.9+0.01,tg_w+0.6,1.15]);   // channels for the hook tongues
+  translate([dr_x1-0.01,lb_y0-0.3,lip_t]) cube([1.7,hk_w+0.6,1.15]);                       // pocket for the latch hook
+  translate([dr_x1-0.01,lb_y0-0.3,-1]) cube([3.2,hk_w+0.6,lip_t+1.01]);                    // finger notch through the outer skin
+}
+module door(){
   difference(){
     union(){
-      translate([hat_x0+0.2,hat_y0+0.2,0]) cube([hat_x1-hat_x0-0.4,hat_y1-hat_y0-0.4,1.2]);
-      translate([opn_x0+0.2,opn_y0+0.2,1.1]) cube([opn_x1-opn_x0-0.4,opn_y1-opn_y0-0.4,tw-1.1]);
+      rrect(dr_x0+0.2,dr_y0+0.2,dr_x1-0.2,dr_y1-0.2,2.8,dr_t);
+      translate([0,0,dr_t-0.01]) difference(){ rrect(op_x0+0.3,op_y0+0.3,op_x1-0.3,op_y1-0.3,2.7,1.6);   // ring plugs into the opening
+                                                translate([0,0,-1]) rrect(op_x0+1.5,op_y0+1.5,op_x1-1.5,op_y1-1.5,1.5,4); }
+      for(y=tg_y) translate([dr_x0+0.2-3.3,y-tg_w/2,lip_t+0.15]) cube([3.4,tg_w,0.5]);                  // hook tongues
+      // latch hook: bottom face z=lip_t sits on the outer skin, the ramp on top pushes the beam in while the door rises
+      translate([0,lb_y0+hk_w,0]) rotate([90,0,0]) linear_extrude(hk_w)
+        polygon([[dr_x1-0.21,lip_t],[dr_x1+1.15,lip_t],[dr_x1+1.15,lip_t+0.1],[dr_x1-0.21,lip_t+0.65]]);
     }
-    for(y=hat_sy) translate([hat_sx,y,-1]) cylinder(d=clear,h=3,$fn=24);
-    for(x=[40,80], y=[opn_y0+2.2,opn_y1-2.2]) translate([x-1.6,y-0.8,-1]) cube([3.2,1.6,tw+2]);   // zip tie slots for the holder
+    // U shaped slit frees the latch beam (the strip next to the +x edge, attached at lb_y1)
+    translate([dr_x1-0.2-3.2,lb_y0-1.2,-1]) cube([1.2,lb_y1-lb_y0+1.2,dr_t+3]);
+    translate([dr_x1-0.2-3.2,lb_y0-1.2,-1]) cube([3.4,1.2,dr_t+3]);
   }
 }
 
@@ -235,6 +264,6 @@ else if(part=="plate_world") plate_w();
 else if(part=="lid_world") lid_w();
 else if(part=="plate") plate_print();
 else if(part=="lid") lid_print();
-else if(part=="hatch") hatch();
+else if(part=="door"||part=="hatch") door();
 else if(part=="pen") pen_part();
-else if(part=="assembly") { body(); color("orange") plate_w(); color("gold") lid_w(); color("white") hatch(); }
+else if(part=="assembly") { body(); color("orange") plate_w(); color("gold") lid_w(); color("white") door(); }
