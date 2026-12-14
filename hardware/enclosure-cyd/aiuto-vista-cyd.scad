@@ -1,4 +1,4 @@
-// Aiuto-Vista CYD enclosure v0.4 (parametric, OpenSCAD 2021.01 or newer)
+// Aiuto-Vista CYD enclosure v0.6 (parametric, OpenSCAD 2021.01 or newer)
 // Part of the Aiuto-Vista fork of ScopeBuddy, see ../../LICENSE.md. Units: mm.
 // World axes: x = width (left -> right as seen by the user), y = depth (front -> back), z = up.
 //
@@ -6,17 +6,17 @@
 //   body   rounded shell, open at the front and at the back, two clips on top hold the stylus
 //   plate  front plate with the display window and the 4 PCB posts (screw the CYD to it on the table)
 //   lid    rear lid, carries the MT3608 boost module
-//   door   battery door in the floor (3x AA holder sits behind it): hook tongues on one side, snap latch on the other
+//   door   battery door in the floor: hook tongues on one side, snap latch on the other. The 3x AA cell box (part cells) is printed separately and glued onto the floor
 //   pen    stylus for the resistive touch
 //   openscad -D 'part="body"' -o body.stl aiuto-vista-cyd.scad
-//   part = "body" | "plate" | "lid" | "door" | "pen" | "assembly"   (*_world: assembled position, for the viewer)
+//   part = "body" | "plate" | "lid" | "cells" | "door" | "pen" | "assembly"   (*_world: assembled position, for the viewer)
 //   *_world exports the parts in their assembled position (for the viewer), without _world they lie flat for printing.
 
 part    = "assembly";
 
 // ---------- main dimensions ----------
 a     = 30;      // display tilt from vertical (deg)
-D     = 98;      // depth of the foot (3x AA holder needs about 98)
+D     = 100;     // depth of the foot (the 3x AA compartment needs about 100)
 Hv    = 60;      // total height
 top_d = 26;      // depth of the flat top
 tw    = 2.4;     // wall thickness
@@ -44,15 +44,23 @@ mt_w = 36; mt_h = 17;            // MT3608 boost module
 mod_t = 40;                      // the MT3608 sits on the lid at this height along the lid
 pen_d = 6.0; pen_clear = 0.4; pen_len = 70;
 pen_yc = 47.6;                   // stylus lies along x on top, at this depth
-// battery compartment: 3x AA holder (open type, cells lie along x, open side faces the floor door)
-aa_l = 60.5; aa_w = 48.5; aa_h = 16;                  // holder outline (measure yours and adjust)
-aa_x0 = 30;  aa_y0 = 34;                              // holder corner (x, y); the front edge is limited by the CYD parts
-ring_z = 3.6;                                         // top of the support ring in the floor (holder sits here)
-dr_x0 = 30.5; dr_x1 = 90.0; dr_y0 = aa_y0-1.25; dr_y1 = aa_y0+aa_w+1.25;   // rebate of the door in the floor
-op_x0 = aa_x0+3.5; op_x1 = aa_x0+aa_l-3.5; op_y0 = aa_y0+1.8; op_y1 = aa_y0+aa_w-1.8;   // opening for the cells
-dr_t = 1.6;                                           // door thickness = rebate depth
+// battery compartment: 3 AA cells lie along x in the floor, printed into the body (PLA), closed by the floor door
+cell_d = 14.5; cell_l = 50.5;
+pk_len = 56;                 // inner length (cell + two contact springs/plates)
+pk_cl = 14.9; pk_rib = 0.8;  // channel width, rib between the channels
+pk_we = 3.0;  pk_ws = 1.4;   // end walls (contact slots) / side walls
+pk_h = 16.8;  pk_roof = 1.6; // inner height above the outer floor face, roof thickness
+pk_x0 = 30;   pk_y0 = 33.5;  // outer corner of the compartment (the front edge is limited by the CYD parts)
+op_x0 = pk_x0+pk_we;  op_x1 = op_x0+pk_len;
+op_y0 = pk_y0+pk_ws;  op_y1 = op_y0+3*pk_cl+2*pk_rib;
+pk_x1 = op_x1+pk_we;  pk_y1 = op_y1+pk_ws;  ptop = pk_h+pk_roof;
+ct_w = 8.4; ct_t = 1.0; ct_d = 1.2; ct_z0 = 3.6; ct_z1 = 15.0;   // contact slot (spring / plate contacts), width, thickness, depth into the end wall
+wire_d = 2.2; wire_z = 12;   // wire hole above each contact
+dr_x0 = op_x0-3; dr_x1 = op_x1+3; dr_y0 = op_y0-3; dr_y1 = op_y1+3;   // rebate of the door in the floor
+dr_t = 1.6;                  // door thickness = rebate depth
 dr_yc = (dr_y0+dr_y1)/2;
-lip_t = 0.9;                                          // outer skin that the tongue and the hook sit behind
+ring_z = 3.6;                // local floor thickening around the door (channels for the hooks live here)
+lip_t = 0.8;                 // outer skin that the tongues and the latch hook sit behind
 pilot = 2.5; clear = 3.4;        // self-tapping screw: pilot / clearance
 usb_slot_w = 13; usb_slot_h = 7.5;   // stadium-shaped plug opening (USB-C overmould)
 
@@ -80,7 +88,7 @@ VC = lint(tp_r[0],tp_r[1],rr_0[0],rr_0[1]);
 Q1 = lint(ins(P0,P1,tw)[0],ins(P0,P1,tw)[1],rr_0[0],rr_0[1]);
 Q2 = lint(ins(P2,P3,tw)[0],ins(P2,P3,tw)[1],rr_0[0],rr_0[1]);
 rd = unit(Q2-Q1);  rlen = norm(Q2-Q1);
-post_x = [tw+3.8, Wo-tw-3.8];  post_t = [9, rlen-9];
+post_x = [tw+3.8, Wo-tw-3.8];  post_t = [13, rlen-9];
 
 module prof(pts,x0,w){ translate([x0,0,0]) rotate([90,0,90]) linear_extrude(w) polygon(pts); }
 // front-plane frame (u along x, v up the slope, n outward normal; interior is n<0)
@@ -199,23 +207,41 @@ module lid_w(){
   }
 }
 
-// ---------- battery door (floor) ----------
+// ---------- battery compartment + door (floor) ----------
 module rrect(x0,y0,x1,y1,rr,h){ linear_extrude(h) offset(r=rr) offset(delta=-rr) translate([x0,y0]) square([x1-x0,y1-y0]); }
 tg_y = [dr_yc-15, dr_yc+15]; tg_w = 14;               // two hook tongues on the -x side
-lb_y0 = dr_yc-11; lb_y1 = dr_yc+11;                   // latch beam (flexes along x), free end at lb_y0
+lb_y0 = dr_yc-13; lb_y1 = dr_yc+13;                   // latch beam (26 mm long, flexes along x), free end at lb_y0
 hk_w = 6;
-// support pad (ring) under the holder, merged into the floor, with the guide corners for the holder
+function ch_y(k) = op_y0 + k*(pk_cl+pk_rib);          // start of channel k (0..2)
 module door_pad(){
   translate([dr_x0-4.8,dr_y0-2.6,tw-0.01]) cube([dr_x1-dr_x0+4.8+4.2,dr_y1-dr_y0+5.2,ring_z-tw+0.01]);
-  // holder guide corners (L shaped, 1.2 thick, 7 long, 7 high)
-  for(cx=[aa_x0-0.4, aa_x0+aa_l+0.4], cy=[aa_y0-0.4, aa_y0+aa_w+0.4]){
-    sx = cx<aa_x0+aa_l/2 ? -1 : 1;  sy = cy<aa_y0+aa_w/2 ? -1 : 1;
-    translate([cx,cy,ring_z-0.01]) { translate([sx>0?0:-7, sy>0?0:-1.2,0]) cube([7, 1.2, 7]);
-                                     translate([sx>0?0:-1.2, sy>0?0:-7,0]) cube([1.2, 7, 7]); }
+  // locating ridge around the cell box (glue it in)
+  translate([0,0,ring_z-0.01]) linear_extrude(1.6) difference(){
+    translate([pk_x0-1.5,pk_y0-1.5]) square([pk_x1-pk_x0+3,pk_y1-pk_y0+3]);
+    translate([pk_x0-0.3,pk_y0-0.3]) square([pk_x1-pk_x0+0.6,pk_y1-pk_y0+0.6]); }
+}
+// ---------- cell box: 3 AA cells along x, printed roof down (no supports), glued onto the floor ----------
+module cells(){
+  difference(){
+    union(){
+      translate([pk_x0,pk_y0,ring_z]) cube([pk_x1-pk_x0,pk_y1-pk_y0,ptop-ring_z]);
+      for(k=[1,2]) translate([op_x0+4,ch_y(k)-pk_rib,9]) cube([pk_len-8,pk_rib,pk_h-9+0.1]);   // ribs between the channels, hang from the roof
+    }
+    // inner void (ribs are added again below the roof)
+    difference(){
+      translate([op_x0,op_y0,ring_z-1]) cube([pk_len,op_y1-op_y0,pk_h-ring_z+1]);
+      for(k=[1,2]) translate([op_x0+4,ch_y(k)-pk_rib,9]) cube([pk_len-8,pk_rib,pk_h-9+0.1]);
+    }
+    for(k=[0:2], e=[0,1]) {                                                 // contact slots + wire holes in the end walls
+      yc = ch_y(k)+pk_cl/2;
+      translate([e==0 ? op_x0-ct_d : op_x1-0.01, yc-ct_w/2, ct_z0]) cube([ct_d+0.01,ct_w,ct_z1-ct_z0]);
+      translate([e==0 ? pk_x0-1 : op_x1, yc, wire_z]) rotate([0,90,0]) cylinder(d=wire_d,h=pk_we+1,$fn=20);
+    }
   }
 }
+module cells_print(){ translate([0,pk_y0+pk_y1,ptop]) rotate([180,0,0]) children(); }
 module door_cuts(){
-  translate([0,0,-1]) rrect(op_x0,op_y0,op_x1,op_y1,3,ring_z+2);          // opening for the cells
+  translate([0,0,-1]) rrect(op_x0,op_y0,op_x1,op_y1,1.5,ring_z+2);       // opening through the floor
   translate([0,0,-1]) rrect(dr_x0,dr_y0,dr_x1,dr_y1,3,1+dr_t);            // rebate for the door
   for(y=tg_y) translate([dr_x0-3.9,y-tg_w/2-0.3,lip_t]) cube([3.9+0.01,tg_w+0.6,1.15]);   // channels for the hook tongues
   translate([dr_x1-0.01,lb_y0-0.3,lip_t]) cube([1.7,hk_w+0.6,1.15]);                       // pocket for the latch hook
@@ -225,12 +251,11 @@ module door(){
   difference(){
     union(){
       rrect(dr_x0+0.2,dr_y0+0.2,dr_x1-0.2,dr_y1-0.2,2.8,dr_t);
-      translate([0,0,dr_t-0.01]) difference(){ rrect(op_x0+0.3,op_y0+0.3,op_x1-0.3,op_y1-0.3,2.7,1.6);   // ring plugs into the opening
-                                                translate([0,0,-1]) rrect(op_x0+1.5,op_y0+1.5,op_x1-1.5,op_y1-1.5,1.5,4); }
-      for(y=tg_y) translate([dr_x0+0.2-3.3,y-tg_w/2,lip_t+0.15]) cube([3.4,tg_w,0.5]);                  // hook tongues
-      // latch hook: bottom face z=lip_t sits on the outer skin, the ramp on top pushes the beam in while the door rises
+      for(k=[1,2]) translate([op_x0+4,ch_y(k)-pk_rib-0.1,dr_t-0.01]) cube([pk_len-8,pk_rib+0.2,2.4]);   // low ribs: the cells rest between them
+      for(y=tg_y) translate([dr_x0+0.2-3.3,y-tg_w/2,lip_t+0.05]) cube([3.4,tg_w,0.7]);                  // hook tongues
+      // latch hook: bottom face sits on the outer skin, the ramp on top pushes the beam in while the door rises
       translate([0,lb_y0+hk_w,0]) rotate([90,0,0]) linear_extrude(hk_w)
-        polygon([[dr_x1-0.21,lip_t],[dr_x1+1.15,lip_t],[dr_x1+1.15,lip_t+0.1],[dr_x1-0.21,lip_t+0.65]]);
+        polygon([[dr_x1-0.21,lip_t],[dr_x1+1.15,lip_t],[dr_x1+1.15,lip_t+0.1],[dr_x1-0.21,lip_t+0.75]]);
     }
     // U shaped slit frees the latch beam (the strip next to the +x edge, attached at lb_y1)
     translate([dr_x1-0.2-3.2,lb_y0-1.2,-1]) cube([1.2,lb_y1-lb_y0+1.2,dr_t+3]);
@@ -266,4 +291,6 @@ else if(part=="plate") plate_print();
 else if(part=="lid") lid_print();
 else if(part=="door"||part=="hatch") door();
 else if(part=="pen") pen_part();
-else if(part=="assembly") { body(); color("orange") plate_w(); color("gold") lid_w(); color("white") door(); }
+else if(part=="cells_world") cells();
+else if(part=="cells") cells_print() cells();
+else if(part=="assembly") { body(); color("orange") plate_w(); color("gold") lid_w(); color("white") door(); color("steelblue") cells(); }

@@ -1,4 +1,4 @@
-# Aiuto-Vista CYD enclosure (draft v0.4)
+# Aiuto-Vista CYD enclosure (draft v0.6)
 
 Parametric enclosure for the Cheap Yellow Display (ESP32-2432S028, 2.8″) with two
 BNC sockets, a slide switch, a pen holder and room for either an 18650 cell
@@ -9,6 +9,7 @@ form required by the [license](../../LICENSE.md). STL files are generated from i
 ```bash
 openscad -D 'part="body"'  -o body.stl  aiuto-vista-cyd.scad
 openscad -D 'part="door"'  -o door.stl  aiuto-vista-cyd.scad   # battery door, outer face down
+openscad -D 'part="cells"' -o cells.stl aiuto-vista-cyd.scad   # 3xAA cell box, printed roof down
 openscad -D 'part="plate"' -o plate.stl aiuto-vista-cyd.scad   # front plate, face down
 openscad -D 'part="lid"'   -o lid.stl   aiuto-vista-cyd.scad   # rear lid, face down
 openscad -D 'part="pen"'   -o pen.stl   aiuto-vista-cyd.scad   # stylus, tip up
@@ -23,22 +24,21 @@ a groove for the securing band).
 
 | | |
 |---|---|
-| Outer size | about 109 × 98 × 60 mm (W × D × H), 67 mm with the pen clips |
+| Outer size | about 109 × 100 × 60 mm (W × D × H), 67 mm with the pen clips |
 | Display tilt | 30° from vertical (`a`) |
 | Window | 64 × 46 mm in a separate 2.4 mm front plate |
 | PCB mounting | 4 posts, hole centres 78.5 × 42 mm, pilot hole 2.5 mm |
 | BNC | Ø 10.0 mm hole, 24 mm spacing, left wall |
 | Slide switch | right wall, lever points out, two heat-stake pins (Ø 1.9 mm) hold it |
 | Openings | left: 2 BNC; right: CYD USB-C + switch; floor: battery door (no screws); no charge socket |
-| Battery | 3×AA holder 60.5 × 48.5 × 16 mm (`aa_l`, `aa_w`, `aa_h`), open side down. The depth `D` = 98 is set by this holder |
-| Door | two hook tongues on the left, snap latch on the right (release with a fingernail in the notch). Printed outer face down, the latch beam flexes in the layer plane |
+| Battery | 3×AA cell box 62 × 49 mm outside (inner 56 × 46.3), cells lie along x. Per channel one contact slot (8.4 × 1.0 mm) at each end and a wire hole; you supply spring + plate contacts and series-wire them. The depth `D` = 100 is set by this box |
+| Door | two hook tongues on the left, snap latch on the right (release with a fingernail in the notch). Printed outer face down, the 26 mm latch beam flexes in the layer plane (about 16 MPa, fine for PLA) |
 | Stylus | snaps into two C-clips on top |
 | Lid | 4 self-tapping screws into posts, flush inside the rear opening |
 
 ## Printing
 
-- Print the body **front face down** (display side on the bed): no supports, the
-  largest overhang is 30° from vertical. The lid prints flat.
+- Print the body **floor down** (the 26 mm roof is a bridge, the slopes are 30° and 18° from vertical, no supports). The cell box prints **roof down** (no supports), the lid and the plate flat.
 - PLA or PETG, 0.4 mm nozzle, 0.28 mm layers, 2 walls, 12 % gyroid.
 - Fuzzy skin works on the outer walls; the glass surface stays smooth because
   it is the first layer.
@@ -47,6 +47,7 @@ a groove for the securing band).
 
 ## Status
 
-Draft for review. Check the holder dimensions against the real part and set
+Draft for review. The cell box is glued into the ridge on the floor (CA or
+hot glue). Check the contact slots against your spring/plate contacts, and set
 the MT3608 to exactly 5.0 V before connecting it to the CYD. The latch and
-hook clearances (0.2 mm) are untested; PETG is recommended for the door.
+hook clearances (0.2 mm) are untested.
