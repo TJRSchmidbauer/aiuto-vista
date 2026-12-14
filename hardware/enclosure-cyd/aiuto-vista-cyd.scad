@@ -276,7 +276,7 @@ module pen_part(){
 
 module plate_w(){ difference(){ plate_raw(); body(); } }   // pillars never intrude into the shell
 // ---------- outputs ----------
-// flat, print-ready orientations: body in world coordinates (front face down is done in the slicer),
+// flat, print-ready orientations: body in world coordinates (floor down), cell box roof down,
 // plate and lid with the visible face on the bed.
 module plate_print(){ rotate([180,0,0]) translate([0,0,0]) F_inv() plate_w(); }
 module F_inv(){ multmatrix([[1,0,0,0],[0,s,c,0],[0,-c,s,0],[0,0,0,1]]) children(); }   // world -> front frame (v,n up)

@@ -1,8 +1,8 @@
 # Aiuto-Vista CYD enclosure (draft v0.6)
 
 Parametric enclosure for the Cheap Yellow Display (ESP32-2432S028, 2.8″) with two
-BNC sockets, a slide switch, a pen holder and room for either an 18650 cell
-in a holder or a 803040 LiPo. The model is written in OpenSCAD
+BNC sockets, a slide switch, two clips on top for the stylus and a printed
+3×AA cell box (PLA, glued onto the floor, snap-in battery door). The model is written in OpenSCAD
 ([`aiuto-vista-cyd.scad`](aiuto-vista-cyd.scad)); the source is the editable
 form required by the [license](../../LICENSE.md). STL files are generated from it.
 
