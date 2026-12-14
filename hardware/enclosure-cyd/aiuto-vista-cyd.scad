@@ -35,7 +35,8 @@ usbc_v  = 4.4;                   // USB-C centre is this far from the PCB centre
 // the pen holder sits on the side opposite to the USB edge, the BNC sockets are always on the left
 
 // ---------- parts ----------
-bnc_d  = 10.0;                   // panel BNC thread hole
+bnc_d  = 10.0;                   // panel BNC thread hole (round part)
+bnc_flat = 9.0;                  // distance between the two flats of the BNC thread (flats top and bottom; the socket can not turn)
 bnc_y  = [36, 60];  bnc_z = 16;  // left wall
 dac_hole = 12.1; dac_len = 15; dac_w = 16.6;     // MCP4725 breakout: mounting hole spacing, length, width
 sw_y   = 68; sw_z = 14;          // slide switch, right wall, lever points outward
@@ -149,7 +150,8 @@ module body_w(){
       dac_posts();
     }
     for(x=post_x, t=post_t) R(x,t,tw+2) cylinder(d=pilot,h=9,$fn=24);          // lid pilot holes
-    for(y=bnc_y) xcyl(y,bnc_z,bnc_d,-1,tw+2);                                   // BNC holes
+    for(y=bnc_y) intersection(){ xcyl(y,bnc_z,bnc_d,-1,tw+2);                   // BNC holes with two flats
+                                  translate([-2,y-bnc_d,bnc_z-bnc_flat/2]) cube([tw+4,2*bnc_d,bnc_flat]); }
     translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);   // switch slot
     // CYD USB-C plug opening (USB edge on the left)
     F(usb_left?-1:Wo-tw-1, cv+(usb_left?usbc_v:-usbc_v), -tp-stack_h-1.6-1.6) stadium_x(tw+2, usb_slot_w, usb_slot_h);

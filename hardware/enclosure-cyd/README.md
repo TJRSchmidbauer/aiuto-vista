@@ -28,7 +28,7 @@ a groove for the securing band).
 | Display tilt | 30° from vertical (`a`) |
 | Window | 64 × 46 mm in a separate 2.4 mm front plate |
 | PCB mounting | 4 posts, hole centres 78.5 × 42 mm, pilot hole 2.5 mm |
-| BNC | Ø 10.0 mm hole, 24 mm spacing, left wall |
+| BNC | Ø 10.0 mm hole with two flats 9.0 mm apart (top and bottom, `bnc_flat`), 24 mm spacing, left wall |
 | Slide switch | right wall, lever points out, two heat-stake pins (Ø 1.9 mm) hold it |
 | Openings | left: 2 BNC; right: CYD USB-C + switch; floor: battery door (no screws); no charge socket |
 | Battery | 3×AA cell box 62 × 49 mm outside (inner 56 × 46.3), cells lie along x. Per channel one contact slot (8.4 × 1.0 mm) at each end and a wire hole; you supply spring + plate contacts and series-wire them. The depth `D` = 100 is set by this box |
