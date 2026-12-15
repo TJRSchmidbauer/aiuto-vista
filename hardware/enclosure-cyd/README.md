@@ -51,3 +51,12 @@ Draft for review. The cell box is glued into the ridge on the floor (CA or
 hot glue). Check the contact slots against your spring/plate contacts, and set
 the MT3608 to exactly 5.0 V before connecting it to the CYD. The latch and
 hook clearances (0.2 mm) are untested.
+
+## Dateien für den Druck (Bambu Lab H2S)
+
+- `stl/` – 6 STL-Dateien in Druckausrichtung
+- `step/` – dieselben Teile als STEP (Volumenkörper, aus den STL erzeugt)
+- `print/h2s/` – fertig geslicte `.gcode.3mf` (Korpus 2 h 02 min, Teile 1 h 24 min, Stift 22 min; 0,4 mm, PLA, Textured PEI, keine Stützen; Korpus mit Fuzzy Skin) sowie die verwendeten Prozessprofile
+- Schaltpläne und Verdrahtung: `../../docs/schematics/`
+
+Ungeprüft: Das Slicing wurde nicht am Drucker getestet; BNC-Flächen (9,0 mm) und Kontaktschlitze des Zellfachs bitte am Bauteil nachmessen.

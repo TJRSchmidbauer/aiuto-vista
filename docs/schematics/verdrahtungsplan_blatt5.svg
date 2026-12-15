@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1131" width="1600" height="1131">
+<rect x="0" y="0" width="1600" height="1131" fill="#fff"/>
+<rect x="20" y="20" width="1560" height="1091" fill="none" stroke="#1d2327" stroke-width="2"/>
+<rect x="1040" y="1001" width="540" height="110" fill="#fff" stroke="#1d2327" stroke-width="2"/>
+<line x1="1040" y1="1045" x2="1580" y2="1045" stroke="#1d2327" stroke-width="1"/>
+<line x1="1440" y1="1045" x2="1440" y2="1111" stroke="#1d2327" stroke-width="1"/>
+<text x="1052" y="1031" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Verdrahtungsplan – Stromversorgung</text>
+<text x="1052" y="1069" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">3 × AA, Schalter, MT3608, Diode, CYD-Stecker P1</text>
+<text x="1052" y="1091" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">Aiuto-Vista · CYD ESP32-2432S028 · Gehäuse v0.6</text>
+<text x="1452" y="1069" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Blatt 5 / 5</text>
+<text x="1452" y="1091" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#b3261e">Entwurf</text>
+<rect x="50" y="100" width="470" height="300" rx="8" fill="#f6f5f1" stroke="#888" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="62" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="start" fill="#5d676f">Zellfach (gedruckt), von vorn gesehen</text>
+<rect x="120" y="143" width="250" height="44" rx="20" fill="#ffd54f" stroke="#8a6d00" stroke-width="2"/>
+<rect x="370" y="157" width="14" height="16" rx="0" fill="#bfc5ca" stroke="#555" stroke-width="1.5"/>
+<text x="245" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">B1  AA 1,5 V</text>
+<text x="138" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">−</text>
+<text x="350" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">+</text>
+<polyline points="108,155 116,160 108,165 116,170 108,175" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="92" y="149" width="8" height="32" rx="0" fill="#c9cfd4" stroke="#555" stroke-width="1.5"/>
+<rect x="396" y="149" width="8" height="32" rx="0" fill="#c9cfd4" stroke="#555" stroke-width="1.5"/>
+<text x="96" y="197" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">K1a</text>
+<text x="400" y="197" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">K1b</text>
+<rect x="120" y="233" width="250" height="44" rx="20" fill="#ffd54f" stroke="#8a6d00" stroke-width="2"/>
+<rect x="370" y="247" width="14" height="16" rx="0" fill="#bfc5ca" stroke="#555" stroke-width="1.5"/>
+<text x="245" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">B2  AA 1,5 V</text>
+<text x="138" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">−</text>
+<text x="350" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">+</text>
+<polyline points="108,245 116,250 108,255 116,260 108,265" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="92" y="239" width="8" height="32" rx="0" fill="#c9cfd4" stroke="#555" stroke-width="1.5"/>
+<rect x="396" y="239" width="8" height="32" rx="0" fill="#c9cfd4" stroke="#555" stroke-width="1.5"/>
+<text x="96" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">K2a</text>
+<text x="400" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">K2b</text>
+<rect x="120" y="323" width="250" height="44" rx="20" fill="#ffd54f" stroke="#8a6d00" stroke-width="2"/>
+<rect x="370" y="337" width="14" height="16" rx="0" fill="#bfc5ca" stroke="#555" stroke-width="1.5"/>
+<text x="245" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">B3  AA 1,5 V</text>
+<text x="138" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">−</text>
+<text x="350" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">+</text>
+<polyline points="108,335 116,340 108,345 116,350 108,355" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="92" y="329" width="8" height="32" rx="0" fill="#c9cfd4" stroke="#555" stroke-width="1.5"/>
+<rect x="396" y="329" width="8" height="32" rx="0" fill="#c9cfd4" stroke="#555" stroke-width="1.5"/>
+<text x="96" y="377" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">K3a</text>
+<text x="400" y="377" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">K3b</text>
+<polyline points="400,181 440,181 440,210 70,210 70,255 92,255" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400,181 440,181 440,210 70,210 70,255 92,255" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#d32f2f">W1</text>
+<polyline points="400,271 440,271 440,300 70,300 70,345 92,345" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400,271 440,271 440,300 70,300 70,345 92,345" fill="none" stroke="#ad1457" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="296" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#ad1457">W2</text>
+<polyline points="96,149 96,140 30,140 30,520" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="96,149 96,140 30,140 30,520" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400,361 480,361 480,470" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400,361 480,361 480,470" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="136" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Pack −</text>
+<text x="486" y="470" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#d32f2f">Pack +</text>
+<rect x="598" y="450" width="84" height="40" rx="4" fill="#222" stroke="#000" stroke-width="2"/>
+<rect x="622" y="458" width="36" height="24" rx="2" fill="#9aa3a9" stroke="#555" stroke-width="1.5"/>
+<rect x="634" y="452" width="12" height="16" rx="0" fill="#e0e0e0" stroke="#555" stroke-width="1"/>
+<rect x="609" y="490" width="10" height="26" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.2"/>
+<circle cx="614" cy="508" r="2.5" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<rect x="635" y="490" width="10" height="26" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.2"/>
+<circle cx="640" cy="508" r="2.5" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<rect x="661" y="490" width="10" height="26" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.2"/>
+<circle cx="666" cy="508" r="2.5" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<text x="640" y="436" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">S1 Schiebeschalter (Draufsicht)</text>
+<text x="614" y="484" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#fff">1</text>
+<text x="640" y="484" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#fff">2</text>
+<text x="666" y="484" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="middle" fill="#fff">3</text>
+<text x="700" y="474" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">Mitte = 2</text>
+<polyline points="480,470 480,540 640,540 640,508" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="480,470 480,540 640,540 640,508" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="800" y="260" width="216" height="102" rx="5" fill="#1b4fa0" stroke="#0b2a5c" stroke-width="2"/>
+<rect x="870" y="276" width="56" height="50" rx="3" fill="#222" stroke="#000" stroke-width="1.5"/>
+<text x="898" y="306" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="middle" fill="#ccc">Spule</text>
+<rect x="822" y="280" width="26" height="30" rx="0" fill="#2c2c2c" stroke="#000" stroke-width="1.5"/>
+<text x="835" y="299" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="400" font-style="normal" text-anchor="middle" fill="#ccc">IC</text>
+<rect x="950" y="276" width="30" height="30" rx="3" fill="#2a6fd6" stroke="#0b2a5c" stroke-width="1.5"/>
+<circle cx="965" cy="291" r="8" fill="#dfe6ee" stroke="#333" stroke-width="1"/>
+<text x="965" y="320" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="400" font-style="normal" text-anchor="middle" fill="#fff">Trimmer</text>
+<text x="908.0" y="248" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">U3 · MT3608 Boost-Modul</text>
+<circle cx="810" cy="274" r="7" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.5"/>
+<circle cx="810" cy="274" r="2.692307692307692" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<text x="822" y="278" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="start" fill="#fff">IN+</text>
+<circle cx="810" cy="348" r="7" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.5"/>
+<circle cx="810" cy="348" r="2.692307692307692" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<text x="822" y="352" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="start" fill="#fff">IN−</text>
+<circle cx="1006" cy="274" r="7" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.5"/>
+<circle cx="1006" cy="274" r="2.692307692307692" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<text x="994" y="278" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="end" fill="#fff">OUT+</text>
+<circle cx="1006" cy="348" r="7" fill="#d9b44a" stroke="#7a5c00" stroke-width="1.5"/>
+<circle cx="1006" cy="348" r="2.692307692307692" fill="#fff" stroke="#7a5c00" stroke-width="1"/>
+<text x="994" y="352" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" text-anchor="end" fill="#fff">OUT−</text>
+<polyline points="614,508 614,580 760,580 760,274 810,274" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="614,508 614,580 760,580 760,274 810,274" fill="none" stroke="#7b1fa2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="810,348 770,348 770,600 30,600 30,520" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="810,348 770,348 770,600 30,600 30,520" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="150" y="594" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">GND-Sammelleitung (Pack −)</text>
+<polyline points="1060,274 1160,274" fill="none" stroke="#999" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1084" y="264" width="52" height="20" rx="8" fill="#222" stroke="#000" stroke-width="1.5"/>
+<rect x="1124" y="264" width="8" height="20" rx="0" fill="#cfd8dc" stroke="none" stroke-width="0"/>
+<text x="1110" y="254" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">D1 · 1N5819</text>
+<text x="1128" y="302" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="middle" fill="#5d676f">Strich = Kathode</text>
+<polyline points="1006,274 1060,274" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1006,274 1060,274" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1181.0" y="412" width="138" height="22" rx="3" fill="#f4f1e8" stroke="#555" stroke-width="1.5"/>
+<text x="1250" y="380" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#fff">CYD · P1</text>
+<rect x="1198.0" y="416" width="8" height="14" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1"/>
+<text x="1202.0" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" text-anchor="middle" fill="#d32f2f">VIN</text>
+<rect x="1230.0" y="416" width="8" height="14" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1"/>
+<text x="1234.0" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" text-anchor="middle" fill="#bbb">TX</text>
+<rect x="1262.0" y="416" width="8" height="14" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1"/>
+<text x="1266.0" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" text-anchor="middle" fill="#bbb">RX</text>
+<rect x="1294.0" y="416" width="8" height="14" rx="0" fill="#d9b44a" stroke="#7a5c00" stroke-width="1"/>
+<text x="1298.0" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" text-anchor="middle" fill="#fff">GND</text>
+<polyline points="1160,274 1360,274 1360,480 1202.0,480 1202.0,430" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1160,274 1360,274 1360,480 1202.0,480 1202.0,430" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1006,348 1150,348 1150,510 1298.0,510 1298.0,430" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1006,348 1150,348 1150,510 1298.0,510 1298.0,430" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1250" y="545" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="middle" fill="#5d676f">TX/RX unbenutzt</text>
+<rect x="800" y="640" width="500" height="140" rx="0" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="812" y="662" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#b3261e">optional: Akkuanzeige (Firmware noch nicht umgesetzt)</text>
+<text x="812" y="684" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Pack + (hinter S1) → R1 100 kΩ → Knoten → R2 100 kΩ → GND</text>
+<text x="812" y="704" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Knoten → CYD P3 · IO35, dazu C2 100 nF vom Knoten nach GND</text>
+<text x="812" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Messwert = ½ · U(Pack): frisch 4,8 V → 2,4 V am ADC</text>
+<text x="812" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">Nicht verbinden, wenn der Teiler nicht gebraucht wird.</text>
+<text x="60" y="700" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Leitungsfarben</text>
+<rect x="60" y="712" width="34" height="7" rx="0" fill="#d32f2f" stroke="none" stroke-width="0"/>
+<text x="104" y="720" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Plus (Zellen, Pack +, +5 V)</text>
+<rect x="60" y="734" width="34" height="7" rx="0" fill="#222" stroke="none" stroke-width="0"/>
+<text x="104" y="742" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Minus / GND</text>
+<rect x="60" y="756" width="34" height="7" rx="0" fill="#7b1fa2" stroke="none" stroke-width="0"/>
+<text x="104" y="764" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Pack + hinter dem Schalter</text>
+<rect x="60" y="778" width="34" height="7" rx="0" fill="#ad1457" stroke="none" stroke-width="0"/>
+<text x="104" y="786" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">W2 (Zellen-Verbinder)</text>
+<text x="60" y="880" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Inbetriebnahme</text>
+<text x="60" y="904" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">1. Zellen NICHT einlegen. Schalter, MT3608, D1 verdrahten; Zellen einlegen, S1 an, am Trimmer 5,3 V an OUT+ einstellen (ohne CYD).</text>
+<text x="60" y="924" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">2. S1 aus, OUT+/OUT− über D1 mit P1 (VIN/GND) verbinden. Strich der Diode zeigt zum CYD.</text>
+<text x="60" y="944" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">3. Zum Flashen über USB: S1 ausschalten (D1 verhindert Rückspeisung des Boosts).</text>
+<text x="60" y="964" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">4. Verpolung vermeiden: Federseite (−) links, Plattenseite (+) rechts – alle drei Zellen gleich einlegen.</text>
+</svg>

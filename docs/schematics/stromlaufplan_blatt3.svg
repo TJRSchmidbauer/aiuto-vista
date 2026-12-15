@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1131" width="1600" height="1131">
+<rect x="0" y="0" width="1600" height="1131" fill="#fff"/>
+<rect x="20" y="20" width="1560" height="1091" fill="none" stroke="#1d2327" stroke-width="2"/>
+<rect x="1040" y="1001" width="540" height="110" fill="#fff" stroke="#1d2327" stroke-width="2"/>
+<line x1="1040" y1="1045" x2="1580" y2="1045" stroke="#1d2327" stroke-width="1"/>
+<line x1="1440" y1="1045" x2="1440" y2="1111" stroke="#1d2327" stroke-width="1"/>
+<text x="1052" y="1031" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Stromlaufplan – Signalpfad im Detail</text>
+<text x="1052" y="1069" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">MCP4725-Modul, Schutzwiderstand, BNC (Kanal 1 / Kanal 2)</text>
+<text x="1052" y="1091" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">Aiuto-Vista · CYD ESP32-2432S028 · Gehäuse v0.6</text>
+<text x="1452" y="1069" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Blatt 3 / 3</text>
+<text x="1452" y="1091" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#b3261e">Entwurf</text>
+<rect x="250" y="110" width="440" height="400" rx="4" fill="#f6f5f1" stroke="#1d2327" stroke-width="2.5"/>
+<text x="470.0" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">MCP4725-Modul (Breakout)</text>
+<text x="470.0" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="middle" fill="#5d676f">innen vereinfacht</text>
+<rect x="430" y="250" width="130" height="160" rx="4" fill="#f6f5f1" stroke="#1d2327" stroke-width="2.5"/>
+<text x="495.0" y="272" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">MCP4725</text>
+<polyline points="430,290 430,290" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="438" y="295" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">SDA</text>
+<polyline points="430,330 430,330" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="438" y="335" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">SCL</text>
+<polyline points="430,380 430,380" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="438" y="385" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">A0</text>
+<text x="503" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">VDD</text>
+<polyline points="560,290 560,290" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="552" y="295" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="end" fill="#1d2327">VOUT</text>
+<text x="503" y="428" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">VSS</text>
+<polyline points="250,170 210,170" fill="none" stroke="#e65100" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200" y="164" width="12" height="12" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="206" y="158" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">VCC</text>
+<polyline points="250,290 210,290" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200" y="284" width="12" height="12" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="206" y="278" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">SDA</text>
+<polyline points="250,330 210,330" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200" y="324" width="12" height="12" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="206" y="318" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">SCL</text>
+<polyline points="250,440 210,440" fill="none" stroke="#1d2327" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200" y="434" width="12" height="12" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="206" y="428" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">GND</text>
+<polyline points="250,170 460,170" fill="none" stroke="#e65100" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="495,170 495,250" fill="none" stroke="#e65100" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="460,170 495,170" fill="none" stroke="#e65100" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="495" cy="170" r="4.5" fill="#e65100"/>
+<polyline points="330,200 330,216" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="330,244 330,260" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="323" y="216" width="14" height="28" rx="0" fill="#fff" stroke="#1d2327" stroke-width="2"/>
+<text x="344" y="228" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">R5</text>
+<text x="344" y="245" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">10 kΩ</text>
+<polyline points="330,170 330,200" fill="none" stroke="#e65100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="330" cy="170" r="4.5" fill="#e65100"/>
+<polyline points="380,200 380,216" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,244 380,260" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="373" y="216" width="14" height="28" rx="0" fill="#fff" stroke="#1d2327" stroke-width="2"/>
+<text x="394" y="228" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">R6</text>
+<text x="394" y="245" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">10 kΩ</text>
+<polyline points="380,170 380,200" fill="none" stroke="#e65100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="170" r="4.5" fill="#e65100"/>
+<polyline points="210,290 430,290" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="330,260 330,290" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="330" cy="290" r="4.5" fill="#2e7d32"/>
+<polyline points="210,330 430,330" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,260 380,330" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="330" r="4.5" fill="#1565c0"/>
+<text x="262" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">Pull-ups</text>
+<polyline points="430,380 400,380" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400,380 400,440" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="376" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">ADDR-Jumper</text>
+<polyline points="400,440 250,440" fill="none" stroke="#1d2327" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="440" y="438" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327"></text>
+<polyline points="495,410 495,440" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="250,440 210,440" fill="none" stroke="#1d2327" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="495,440 400,440" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="400" cy="440" r="4.5" fill="#1d2327"/>
+<polyline points="495,440 495,470" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="505" y="435" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327"></text>
+<polyline points="560,290 690,290" fill="none" stroke="#8a6d00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="690" y="284" width="12" height="12" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="696" y="276" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">OUT</text>
+<polyline points="702,290 760,290" fill="none" stroke="#8a6d00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150,170 150,380" fill="none" stroke="#e65100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150" cy="170" r="4.5" fill="#e65100"/>
+<polyline points="210,170 150,170" fill="none" stroke="#e65100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="138" y1="380" x2="162" y2="380" stroke="#1d2327" stroke-width="3"/>
+<line x1="138" y1="387" x2="162" y2="387" stroke="#1d2327" stroke-width="3"/>
+<polyline points="150,387 150,440 210,440" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150" cy="440" r="4.5" fill="#1d2327"/>
+<text x="138" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="end" fill="#1d2327">C3 / C4  100 nF</text>
+<text x="138" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="end" fill="#5d676f">direkt an VCC/GND-Stiften</text>
+<polyline points="790,290 806,290" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="834,290 850,290" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="806" y="283" width="28" height="14" rx="0" fill="#fff" stroke="#1d2327" stroke-width="2"/>
+<text x="820" y="276" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">R3 / R4</text>
+<text x="820" y="316" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="middle" fill="#1d2327">220 Ω</text>
+<polyline points="850,290 900,290" fill="none" stroke="#8a6d00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="940" cy="290" r="18" fill="none" stroke="#1d2327" stroke-width="2.5"/>
+<circle cx="940" cy="290" r="9" fill="none" stroke="#1d2327" stroke-width="2"/>
+<circle cx="940" cy="290" r="3.5" fill="#1d2327"/>
+<polyline points="900,290 922,290" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="940,308 940,336" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="940" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">J1 / J2  BNC</text>
+<text x="940" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="middle" fill="#5d676f">Kanal 1 / 2</text>
+<polyline points="940,336 940,336" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="940,336 940,346" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="926,346 954,346" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="931,352 949,352" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="936,358 944,358" fill="none" stroke="#1d2327" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="980" y="296" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">← Mittelstift (Seele)</text>
+<text x="980" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">← Außenleiter (Gehäuse) an GND</text>
+<text x="250" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Lötstifte am Modulrand in dieser Reihenfolge:</text>
+<rect x="261" y="552" width="18" height="18" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="270" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">OUT</text>
+<rect x="321" y="552" width="18" height="18" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="330" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">GND</text>
+<rect x="381" y="552" width="18" height="18" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="390" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">SCL</text>
+<rect x="441" y="552" width="18" height="18" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="450" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">SDA</text>
+<rect x="501" y="552" width="18" height="18" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="510" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">VCC</text>
+<rect x="561" y="552" width="18" height="18" rx="0" fill="#e0b800" stroke="#1d2327" stroke-width="1.5"/>
+<text x="570" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1d2327">GND</text>
+<text x="250" y="612" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="start" fill="#5d676f">(am Modul prüfen: Aufdruck maßgeblich)</text>
+<text x="750" y="432" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Unterschiede der beiden Kanäle</text>
+<rect x="750" y="440" width="480" height="22" rx="0" fill="#eceae4" stroke="#1d2327" stroke-width="1.5"/>
+<text x="756" y="456" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327"></text>
+<text x="896" y="456" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Kanal 1</text>
+<text x="1066" y="456" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Kanal 2</text>
+<rect x="750" y="462" width="480" height="22" rx="0" fill="#fff" stroke="#1d2327" stroke-width="1"/>
+<text x="756" y="478" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Modul</text>
+<text x="896" y="478" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">U1 (DAC-A)</text>
+<text x="1066" y="478" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">U2 (DAC-B)</text>
+<rect x="750" y="484" width="480" height="22" rx="0" fill="#fff" stroke="#1d2327" stroke-width="1"/>
+<text x="756" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">I²C-Adresse</text>
+<text x="896" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">0x60</text>
+<text x="1066" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">0x61</text>
+<rect x="750" y="506" width="480" height="22" rx="0" fill="#fff" stroke="#1d2327" stroke-width="1"/>
+<text x="756" y="522" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">ADDR / A0</text>
+<text x="896" y="522" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">GND (offen lassen)</text>
+<text x="1066" y="522" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">VCC (Lötbrücke)</text>
+<rect x="750" y="528" width="480" height="22" rx="0" fill="#fff" stroke="#1d2327" stroke-width="1"/>
+<text x="756" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Schutz</text>
+<text x="896" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">R3 220 Ω</text>
+<text x="1066" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">R4 220 Ω</text>
+<rect x="750" y="550" width="480" height="22" rx="0" fill="#fff" stroke="#1d2327" stroke-width="1"/>
+<text x="756" y="566" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Buchse</text>
+<text x="896" y="566" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">J1 BNC</text>
+<text x="1066" y="566" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">J2 BNC</text>
+<rect x="750" y="572" width="480" height="22" rx="0" fill="#fff" stroke="#1d2327" stroke-width="1"/>
+<text x="756" y="588" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">VCC / SDA / SCL</text>
+<text x="896" y="588" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">gemeinsam</text>
+<text x="1066" y="588" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">gemeinsam</text>
+<text x="750" y="640" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">Verdrahtung beider Module parallel am CN1-Stecker des CYD:</text>
+<text x="750" y="660" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">3V3 · IO27 (SCL) · IO22 (SDA) · GND</text>
+<text x="50" y="720" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" text-anchor="start" fill="#1d2327">Hinweise</text>
+<text x="50" y="742" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">• Oszilloskop-Eingang 1 MΩ (nicht 50 Ω). Mit 220 Ω Vorwiderstand bleibt der Pegelfehler &lt; 0,03 %.</text>
+<text x="50" y="762" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">• 220 Ω schützen den DAC bei Kurzschluss oder Fehlverdrahtung. Widerstand direkt an der BNC-Lötfahne.</text>
+<text x="50" y="782" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">• Beide BNC-Gehäuse liegen an GND (eine Verbindung genügt, keine Masseschleifen).</text>
+<text x="50" y="802" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">• Leitungen zu den DAC-Modulen kurz halten (I²C mit 1 MHz).</text>
+<text x="50" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">• I²C-Adressen vor dem Einbau prüfen (Scan): 0x60 und 0x61.</text>
+<text x="50" y="842" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" font-style="normal" text-anchor="start" fill="#1d2327">• BNC-Buchse: Gewinde Ø 10 mm mit zwei Flächen (9,0 mm), Mutter 13 mm.</text>
+</svg>
