@@ -56,7 +56,7 @@ hook clearances (0.2 mm) are untested.
 
 - `stl/` – 6 STL-Dateien in Druckausrichtung
 - `step/` – dieselben Teile als STEP (Volumenkörper, aus den STL erzeugt)
-- `print/h2s/` – fertig geslicte `.gcode.3mf` (Korpus 2 h 02 min, Teile 1 h 27 min, Stift 22 min; 0,4 mm, PLA, Textured PEI, keine Stützen; Korpus mit Fuzzy Skin) sowie die verwendeten Prozessprofile
+- `print/h2s/` – fertig geslicte `.gcode.3mf` (Korpus 2 h 02 min, Teile 1 h 26 min, Stift 22 min; 0,4 mm, PLA, Textured PEI, keine Stützen; Korpus mit Fuzzy Skin) sowie die verwendeten Prozessprofile
 - Schaltpläne und Verdrahtung: `../../docs/schematics/`
 
 Ungeprüft: Das Slicing wurde nicht am Drucker getestet; BNC-Flächen (9,0 mm) und Kontaktschlitze des Zellfachs bitte am Bauteil nachmessen.
@@ -66,3 +66,5 @@ Ungeprüft: Das Slicing wurde nicht am Drucker getestet; BNC-Flächen (9,0 mm) u
 - **Batterieklappe:** Der Schnapper hatte keinen wirksamen Rastpunkt (der Fingerausschnitt lag genau unter dem Haken). Jetzt: Haken sitzt über einer 0,8 mm Haut, Ausschnitt zum Lösen liegt daneben, Federarm 1,8 mm breit mit 1,8 mm Schlitz. Einsetzen: Zungen links einhängen, rechts andrücken; Lösen: Federarm im Ausschnitt nach innen drücken und Klappe anheben. Die Kinematik (Kippen um die Zungen) ist per Kollisionsprüfung im CAD abgesichert, aber nicht gedruckt getestet.
 - **Kontaktschlitze:** 10 mm breit, 1,8 mm tief und nach außen offen durchgeführt: Kontakte werden von außen durch die Bodenöffnung in die Schlitze geschoben, die Klappe deckt sie ab.
 - **Frontplatte:** Die Schraubfüße werden entlang der Plattennormalen bis in die Platte verlängert (keine Lücke mehr).
+- **Deckel-Schraublöcher:** Die Kernlöcher der Domen waren falsch herum (innen blind, zum Deckel hin zu). Jetzt offen zum Deckel, blind nach innen.
+- **Frontplatte:** Die Schraubfüße werden auf die Hülle des Gehäuses (Boden und Oberseite) begrenzt und ragen nicht mehr nach außen.

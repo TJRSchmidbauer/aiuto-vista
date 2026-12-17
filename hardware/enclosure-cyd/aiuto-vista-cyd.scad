@@ -149,7 +149,7 @@ module body_w(){
       door_pad();
       dac_posts();
     }
-    for(x=post_x, t=post_t) R(x,t,tw+2) cylinder(d=pilot,h=9,$fn=24);          // lid pilot holes
+    for(x=post_x, t=post_t) R(x,t,tw-0.5) cylinder(d=pilot,h=9,$fn=24);        // lid pilot holes: open at the lid side, blind towards the inside
     for(y=bnc_y) intersection(){ xcyl(y,bnc_z,bnc_d,-1,tw+2);                   // BNC holes with two flats
                                   translate([-2,y-bnc_d,bnc_z-bnc_flat/2]) cube([tw+4,2*bnc_d,bnc_flat]); }
     translate([Wo-tw-1, sw_y-(sw_knob+0.4)/2, sw_z-(sw_travel+sw_knob+0.6)/2]) cube([tw+2,sw_knob+0.4,sw_travel+sw_knob+0.6]);   // switch slot
@@ -171,6 +171,7 @@ module foot(p,sz){
   intersection(){
     hull(){ translate(p) cube(sz); translate([0,-cos(a)*16,sin(a)*16]) translate(p) cube(sz); }
     F(-1,-80,-tp-80) cube([Wo+2,300,80+0.8]);
+    translate([-1,-50,tw-0.2]) cube([Wo+2,300,Hv-2*tw+0.4]);   // never outside the shell (floor / top wall)
   }
 }
 module plate_raw(){
