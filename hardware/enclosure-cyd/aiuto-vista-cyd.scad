@@ -1,4 +1,4 @@
-// Aiuto-Vista CYD enclosure v0.6 (parametric, OpenSCAD 2021.01 or newer)
+// Aiuto-Vista CYD enclosure v0.7 (parametric, OpenSCAD 2021.01 or newer)
 // Part of the Aiuto-Vista fork of ScopeBuddy, see ../../LICENSE.md. Units: mm.
 // World axes: x = width (left -> right as seen by the user), y = depth (front -> back), z = up.
 //
@@ -55,7 +55,7 @@ pk_x0 = 30;   pk_y0 = 33.5;  // outer corner of the compartment (the front edge 
 op_x0 = pk_x0+pk_we;  op_x1 = op_x0+pk_len;
 op_y0 = pk_y0+pk_ws;  op_y1 = op_y0+3*pk_cl+2*pk_rib;
 pk_x1 = op_x1+pk_we;  pk_y1 = op_y1+pk_ws;  ptop = pk_h+pk_roof;
-ct_w = 8.4; ct_t = 1.0; ct_d = 1.2; ct_z0 = 3.6; ct_z1 = 15.0;   // contact slot (spring / plate contacts), width, thickness, depth into the end wall
+ct_w = 10.0; ct_t = 1.0; ct_d = 1.8; ct_z0 = 3.6; ct_z1 = 15.0;   // contact slot (spring / plate contacts), width, thickness, depth into the end wall
 wire_d = 2.2; wire_z = 12;   // wire hole above each contact
 dr_x0 = op_x0-3; dr_x1 = op_x1+3; dr_y0 = op_y0-3; dr_y1 = op_y1+3;   // rebate of the door in the floor
 dr_t = 1.6;                  // door thickness = rebate depth
@@ -166,6 +166,13 @@ plate_sx = [5.8, Wo-5.8];    // x of the plate screws (in the free margin beside
 module body(){ body_w(); }
 
 // ---------- front plate ----------
+// screw foot: the block is swept along the plate normal until it is inside the plate (no gap), cut flat at the plate's back face
+module foot(p,sz){
+  intersection(){
+    hull(){ translate(p) cube(sz); translate([0,-cos(a)*16,sin(a)*16]) translate(p) cube(sz); }
+    F(-1,-80,-tp-80) cube([Wo+2,300,80+0.8]);
+  }
+}
 module plate_raw(){
   difference(){
     union(){
@@ -178,8 +185,8 @@ module plate_raw(){
         translate([0,0,-stack_h]) cylinder(d=6,h=stack_h+0.3,$fn=32);
       // pillars for the 4 screws (world aligned: bottom screws from below, top screws from above)
       for(x=plate_sx){
-        translate([x-3.2,5.8,tw+0.1]) cube([6.4,6.4,6.5]);          // column down to the floor
-        translate([x-3.2,33.6,Hv-tw-8.1]) cube([6.4,8,8]);          // column up to the top wall
+        foot([x-3.2,5.8,tw+0.1],[6.4,6.4,6.5]);                     // column down to the floor
+        foot([x-3.2,33.6,Hv-tw-8.1],[6.4,8,8]);                     // column up to the top wall
       }
     }
     for(sx=[-1,1], sy=[-1,1]) F(cu+sx*hole_dx/2, cv+sy*hole_dy/2, -tp-stack_h-0.01) cylinder(d=pilot,h=stack_h+0.8,$fn=24);
@@ -245,9 +252,12 @@ module cells_print(){ translate([0,pk_y0+pk_y1,ptop]) rotate([180,0,0]) children
 module door_cuts(){
   translate([0,0,-1]) rrect(op_x0,op_y0,op_x1,op_y1,1.5,ring_z+2);       // opening through the floor
   translate([0,0,-1]) rrect(dr_x0,dr_y0,dr_x1,dr_y1,3,1+dr_t);            // rebate for the door
+  // contact slots continue down through the floor (the clips are pushed in from outside, the door covers them)
+  for(k=[0:2], e=[0,1]) { yc = ch_y(k)+pk_cl/2;
+    translate([e==0 ? op_x0-ct_d : op_x1-0.01, yc-ct_w/2, -1]) cube([ct_d+0.01,ct_w,ring_z+1.02]); }
   for(y=tg_y) translate([dr_x0-3.9,y-tg_w/2-0.3,lip_t]) cube([3.9+0.01,tg_w+0.6,1.15]);   // channels for the hook tongues
-  translate([dr_x1-0.01,lb_y0-0.3,lip_t]) cube([1.7,hk_w+0.6,1.15]);                       // pocket for the latch hook
-  translate([dr_x1-0.01,lb_y0-0.3,-1]) cube([3.2,hk_w+0.6,lip_t+1.01]);                    // finger notch through the outer skin
+  translate([dr_x1-0.01,lb_y0-0.3,lip_t]) cube([1.8,hk_w+0.6,1.05]);                      // pocket for the latch hook (the skin below it is the catch)
+  translate([dr_x1-0.01,lb_y0+hk_w+1,-1]) cube([3.4,lb_y1-lb_y0-hk_w-2,lip_t+1.01]);       // finger notch beside the hook: push the beam in, lift the door
 }
 module door(){
   difference(){
@@ -257,11 +267,11 @@ module door(){
       for(y=tg_y) translate([dr_x0+0.2-3.3,y-tg_w/2,lip_t+0.05]) cube([3.4,tg_w,0.7]);                  // hook tongues
       // latch hook: bottom face sits on the outer skin, the ramp on top pushes the beam in while the door rises
       translate([0,lb_y0+hk_w,0]) rotate([90,0,0]) linear_extrude(hk_w)
-        polygon([[dr_x1-0.21,lip_t],[dr_x1+1.15,lip_t],[dr_x1+1.15,lip_t+0.1],[dr_x1-0.21,lip_t+0.75]]);
+        polygon([[dr_x1-0.21,lip_t+0.2],[dr_x1+1.25,lip_t+0.2],[dr_x1+1.25,lip_t+0.45],[dr_x1-0.21,dr_t]]);
     }
     // U shaped slit frees the latch beam (the strip next to the +x edge, attached at lb_y1)
-    translate([dr_x1-0.2-3.2,lb_y0-1.2,-1]) cube([1.2,lb_y1-lb_y0+1.2,dr_t+3]);
-    translate([dr_x1-0.2-3.2,lb_y0-1.2,-1]) cube([3.4,1.2,dr_t+3]);
+    translate([dr_x1-0.2-3.6,lb_y0-1.4,-1]) cube([1.8,lb_y1-lb_y0+1.4,dr_t+3]);
+    translate([dr_x1-0.2-3.6,lb_y0-1.4,-1]) cube([3.8,1.4,dr_t+3]);
   }
 }
 
